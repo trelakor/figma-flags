@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "description": "Every feature flag Figma sends, with what it does",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "describe": "node scripts/describe.mjs",
@@ -12,5 +14,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

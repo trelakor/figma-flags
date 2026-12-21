@@ -17,7 +17,7 @@ function namePattern(names) {
 }
 
 /** Interface strings in a snippet, as `(0,x.t)("key")`, with their text */
-function withStrings(snippet, strings) {
+export function withStrings(snippet, strings) {
   if (!strings) return snippet;
   return snippet.replace(/"([a-z0-9_]+(?:\.[a-z0-9_]+)+)"/g, (whole, key) => {
     const text = strings[key]?.string;

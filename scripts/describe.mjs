@@ -7,6 +7,7 @@
 //   node scripts/describe.mjs --limit 200     at most this many (300)
 //   node scripts/describe.mjs --export dir    the batches as files, to describe by hand
 //   node scripts/describe.mjs --import dir    results written for those batches
+//   node scripts/describe.mjs --probe dir     with what probe.mjs saw trying them
 //
 // Flags edited by hand ("source": "human") are kept unless they're named
 // with --names. Needs ANTHROPIC_API_KEY, except for --export and --import
@@ -51,6 +52,35 @@ function userMessage(batch, catalog, contexts) {
   return `Describe these ${batch.length} flags.\n\n${batch.map((name) => flagBlock(name, contexts[name])).join("\n\n")}`;
 }
 
+/** The message with the screenshots of what changed when flags were tried */
+async function userContent(batch, catalog, contexts) {
+  const content = [{ type: "text", text: userMessage(batch, catalog, contexts) }];
+  for (const name of batch) {
+    const images = contexts[name]?.images ?? [];
+    if (!images.length) continue;
+    content.push({ type: "text", text: `${name}, before then after:` });
+    for (const file of images) {
+      content.push({ type: "image", source: { type: "base64", media_type: "image/png", data: (await fs.readFile(file)).toString("base64") } });
+    }
+  }
+  return content;
+}
+
+/** Adds what probe.mjs wrote in `dir` to each flag's evidence */
+async function addTried(contexts, dir) {
+  let found = 0;
+  for (const [name, evidence] of Object.entries(contexts)) {
+    try {
+      evidence.tried = (await fs.readFile(path.join(dir, `${name}.md`), "utf8")).trim();
+      evidence.images = JSON.parse(await fs.readFile(path.join(dir, `${name}.json`), "utf8")).images ?? [];
+      found++;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+  }
+  log(`${found} flags were tried`);
+}
+
 /** Puts what was written for `batch` into the catalog. Returns how many were kept */
 function apply(catalog, batch, entries, contexts) {
   let kept = 0;
@@ -92,7 +122,7 @@ async function describeWithClaude(catalog, names, contexts) {
           fallbacks: "default",
           output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
           system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
-          messages: [{ role: "user", content: userMessage(batch, catalog, contexts) }],
+          messages: [{ role: "user", content: await userContent(batch, catalog, contexts) }],
         });
         if (response.stop_reason === "refusal") throw new Error(`declined (${response.stop_details?.category ?? "no category"})`);
         if (response.stop_reason === "max_tokens") throw new Error("ran out of tokens");
@@ -117,7 +147,9 @@ async function exportBatches(catalog, names, contexts, dir) {
   await fs.writeFile(path.join(dir, "INSTRUCTIONS.md"), `${SYSTEM}\n\nAnswer with JSON matching this schema, in a file named like the batch with .json:\n\n${JSON.stringify(SCHEMA, null, 2)}\n`);
   const list = batches(names);
   for (const [index, batch] of list.entries()) {
-    await fs.writeFile(path.join(dir, `${String(index + 1).padStart(3, "0")}.md`), `${userMessage(batch, catalog, contexts)}\n`);
+    const images = batch.filter((name) => contexts[name]?.images?.length).map((name) => `- ${name}: ${contexts[name].images.join(", ")}`);
+    const shots = images.length ? `\n\nScreenshots, before then after:\n${images.join("\n")}` : "";
+    await fs.writeFile(path.join(dir, `${String(index + 1).padStart(3, "0")}.md`), `${userMessage(batch, catalog, contexts)}${shots}\n`);
   }
   await fs.writeFile(path.join(dir, "contexts.json"), JSON.stringify(Object.fromEntries(names.map((name) => [name, { basis: contexts[name].basis }]))));
   log(`${list.length} batches in ${dir}`);
@@ -149,6 +181,7 @@ if (importDir) {
     log("Nothing to describe");
   } else {
     const contexts = await evidence(names);
+    if (arg("--probe")) await addTried(contexts, path.resolve(arg("--probe")));
     const exportDir = arg("--export");
     if (exportDir) {
       await exportBatches(catalog, names, contexts, path.resolve(exportDir));
