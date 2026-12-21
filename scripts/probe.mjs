@@ -8,6 +8,16 @@
 //                                           not described with high confidence
 //   node scripts/probe.mjs --names a,b      these flags
 //   node scripts/probe.mjs --out dir        where results go (.cache/probe)
+//   node scripts/probe.mjs --sign-in        opens a window to sign in to a
+//                                           throwaway account and pick a file
+//                                           it can edit, kept in .cache
+//   node scripts/probe.mjs --signed-in      tries flags in that account
+//
+// Signed in, it opens the account's file, which it can edit, and goes
+// through the editor (selecting, the context menu, Actions, Dev Mode, the
+// main menu) so more of what flags change shows. It changes nothing in the
+// file itself, but a flag Figma hasn't released can, so the file should be
+// one to lose
 //
 // Writes `<name>.md`, the evidence describe.mjs adds with `--probe dir`,
 // `<name>.json`, and screenshots of what changed on screen. Needs a
@@ -20,13 +30,20 @@ import { ROOT, load } from "./lib/catalog.mjs";
 import { withStrings } from "./lib/context.mjs";
 import { ORIGIN, downloadEditor, getText } from "./lib/figma.mjs";
 
-const FILE = process.env.FIGMA_PUBLIC_FILE || "/design/IDVXk0yZaJ1CQvIZn14AkA/figma-design-system-sample";
+const PUBLIC_FILE = process.env.FIGMA_PUBLIC_FILE || "/design/IDVXk0yZaJ1CQvIZn14AkA/figma-design-system-sample";
 const CACHE = path.join(ROOT, ".cache");
+// The signed-in session and the file it opens. Its cookies sign in to the
+// account, so it stays in .cache, readable only by its owner
+const SESSION = path.join(CACHE, "figma-session.json");
+const MOD = process.platform === "darwin" ? "Meta" : "Control";
 const VIEWPORT = { width: 1440, height: 900 };
 // Time for the file to finish opening after the page loads
 const SETTLE = 12000;
 const BASELINES = 3;
 const PARALLEL = 3;
+// Signed in, every load opens the same file in the same account, and loads
+// at once would show each other's cursors
+const PARALLEL_SIGNED_IN = 1;
 // Changes smaller than this are noise: a closing brace, a counter
 const MIN_REGION = 16;
 const MAX_NEW = 6;
@@ -75,11 +92,36 @@ function pageScript({ flip }) {
     if (!isObject(options) || !flip) return;
     const flags = isObject(options.feature_flags) ? options.feature_flags : null;
     const statsig = isObject(options.labmate_data?.statsig) ? options.labmate_data.statsig : null;
+    // Signed in, Statsig's client starts from these, keyed by a hash of
+    // each name (its `_DJB2`), and Figma asks it for most gates
+    const boot = options.statsig_bootstrap_values;
+    const gateSets = (Array.isArray(boot) ? boot : [boot]).filter((values) => isObject(values?.feature_gates));
+    const gateKey = (hash) => {
+      if (hash === "none") return flip;
+      if (hash !== "djb2") return null;
+      let key = 0;
+      for (let i = 0; i < flip.length; i++) {
+        key = (key << 5) - key + flip.charCodeAt(i);
+        key &= key;
+      }
+      return String(key >>> 0);
+    };
     const labmate = flags?.labmate_data_statsig_client_reads === true && statsig;
-    const was = (labmate ? statsig[flip] : flags?.[flip]) === true;
+    let was = (labmate ? statsig[flip] : flags?.[flip]) === true;
+    for (const values of gateSets) {
+      const gate = values.feature_gates[gateKey(values.hash_used)];
+      if (isObject(gate)) was = gate.value === true;
+    }
     window.__probe.was = was;
     if (flags) flags[flip] = !was;
     if (statsig) statsig[flip] = !was;
+    for (const values of gateSets) {
+      const key = gateKey(values.hash_used);
+      if (key == null) continue;
+      const gate = values.feature_gates[key];
+      if (isObject(gate)) gate.value = !was;
+      else values.feature_gates[key] = { name: key, value: !was, rule_id: "default", id_type: "userID", secondary_exposures: [] };
+    }
   };
   let options = window.INITIAL_OPTIONS;
   patch(options);
@@ -144,9 +186,19 @@ function ranCode(coverage) {
   return maps;
 }
 
+// Where the editor is gone through, signed in, each step from where the
+// last left off. Each ends with a screenshot and the text on screen
+const TOUR = [
+  { step: "selected a layer", act: (page) => page.mouse.click(VIEWPORT.width / 2, VIEWPORT.height / 2 - 50) },
+  { step: "opened its context menu", act: (page) => page.mouse.click(VIEWPORT.width / 2, VIEWPORT.height / 2 - 50, { button: "right" }) },
+  { step: "opened Actions", act: async (page) => (await page.keyboard.press("Escape"), page.keyboard.press(`${MOD}+K`)) },
+  { step: "switched to Dev Mode", act: async (page) => (await page.keyboard.press("Escape"), page.keyboard.press("Shift+D")) },
+  { step: "opened the main menu", act: async (page) => (await page.keyboard.press("Shift+D"), page.mouse.click(36, 36)) },
+];
+
 /** One load of the file, with `flip` switched if given */
-async function open(browser, userAgent, flip = null) {
-  const context = await browser.newContext({ viewport: VIEWPORT, userAgent, locale: "en-US" });
+async function open(browser, userAgent, flip = null, session = null) {
+  const context = await browser.newContext({ viewport: VIEWPORT, userAgent, locale: "en-US", storageState: session?.state });
   try {
     await context.addInitScript(pageScript, { flip });
     const page = await context.newPage();
@@ -161,13 +213,19 @@ async function open(browser, userAgent, flip = null) {
     const cdp = await context.newCDPSession(page);
     await cdp.send("Profiler.enable");
     await cdp.send("Profiler.startPreciseCoverage", { callCount: true, detailed: true });
-    await page.goto(ORIGIN + FILE, { waitUntil: "load", timeout: 90000 });
+    await page.goto(ORIGIN + (session?.file ?? PUBLIC_FILE), { waitUntil: "load", timeout: 90000 });
     await page.waitForTimeout(SETTLE);
-    const screenshot = await page.screenshot();
-    const text = await page.evaluate(visibleText);
+    const shots = [{ step: "opened the file", png: await page.screenshot() }];
+    const text = new Set(await page.evaluate(visibleText));
+    for (const { step, act } of session ? TOUR : []) {
+      await act(page);
+      await page.waitForTimeout(1500);
+      shots.push({ step, png: await page.screenshot() });
+      for (const item of await page.evaluate(visibleText)) text.add(item);
+    }
     const probe = await page.evaluate(() => window.__probe);
     const { result } = await cdp.send("Profiler.takePreciseCoverage");
-    return { flip, screenshot, text: new Set(text), requests, messages, errors, was: probe?.was, code: ranCode(result) };
+    return { flip, shots, text, requests, messages, errors, was: probe?.was, code: ranCode(result) };
   } finally {
     await context.close();
   }
@@ -225,6 +283,9 @@ async function source(url) {
 }
 
 const nameAt = (text, index, name) => !/[A-Za-z0-9_]/.test(text[index - 1] ?? "") && !/[A-Za-z0-9_]/.test(text[index + name.length] ?? "");
+// Lists of every flag, which run as Figma starts, name flags without
+// reading them: `flagName:"x"`, `X="x"`, `name:"x",getDisplayName`
+const isDefinition = (text, index) => /(?:flagName:|[A-Z0-9_]=|name:)"$/.test(text.slice(Math.max(0, index - 12), index));
 
 /** How many places that name `name` ran in `run`: where Figma reads it */
 async function ranMentions(run, name) {
@@ -232,7 +293,7 @@ async function ranMentions(run, name) {
   for (const [url, map] of run.code) {
     const text = await source(url);
     for (let index = text.indexOf(name); index >= 0; index = text.indexOf(name, index + 1)) {
-      if (map[index] === 1 && nameAt(text, index, name)) count++;
+      if (map[index] === 1 && nameAt(text, index, name) && !isDefinition(text, index)) count++;
     }
   }
   return count;
@@ -244,7 +305,7 @@ async function ranAny(run, names) {
   const found = new Set();
   for (const [url, map] of run.code) {
     const text = await source(url);
-    for (const match of text.matchAll(pattern)) if (map[match.index] === 1) found.add(match[1]);
+    for (const match of text.matchAll(pattern)) if (map[match.index] === 1 && !isDefinition(text, match.index)) found.add(match[1]);
   }
   return found;
 }
@@ -270,7 +331,7 @@ const minus = (set, ...others) => [...set].filter((item) => others.every((other)
 const inAll = (sets) => [...sets[0]].filter((item) => sets.every((set) => set.has(item)));
 
 /** Changed pixels between screenshots, leaving out those that change anyway */
-async function screenDiff(page, run, baselines) {
+async function screenDiff(page, after, befores) {
   const encode = (buffer) => `data:image/png;base64,${buffer.toString("base64")}`;
   return page.evaluate(
     async ({ after, befores }) => {
@@ -316,7 +377,7 @@ async function screenDiff(page, run, baselines) {
       };
       return { share, box: { x, y, w, h }, crops: { before: await crop(bases[0].image), after: await crop(shot.image) } };
     },
-    { after: encode(run.screenshot), befores: baselines.map((base) => encode(base.screenshot)) },
+    { after: encode(after), befores: befores.map(encode) },
   );
 }
 
@@ -337,8 +398,15 @@ async function measure(run, baselines, common, page, out) {
   };
   result.ran = codeOnlyIn(run, baselines);
   result.stopped = codeOnlyIn(common, [run]);
-  const diff = await screenDiff(page, run, baselines);
-  result.screen = { share: diff.share, box: diff.box };
+  // The step where the screen changed most
+  let diff = { share: 0, box: null, crops: null };
+  for (const [index, shot] of run.shots.entries()) {
+    const befores = baselines.map((base) => base.shots[index]?.png).filter(Boolean);
+    if (!befores.length) continue;
+    const next = await screenDiff(page, shot.png, befores);
+    if (next.share > diff.share) diff = { ...next, step: shot.step };
+  }
+  result.screen = { share: diff.share, box: diff.box, step: diff.step };
   if (diff.crops) {
     for (const which of ["before", "after"]) {
       const file = path.join(out, `${name}.${which}.png`);
@@ -379,7 +447,10 @@ const quote = (items, max = 12) =>
 async function write(result, strings, out) {
   const { name } = result;
   const state = result.switchedTo == null ? "switched" : result.switchedTo ? "turned on (it's off there)" : "turned off (it's on there)";
-  const lines = [`Tried in Figma's editor, signed out, opening a file to view it, with the flag ${state}:`];
+  const how = signedIn
+    ? `signed in, opening a file it can edit and going through the editor (${["opened the file", ...TOUR.map((step) => step.step)].join(", ")})`
+    : "signed out, opening a file to view it";
+  const lines = [`Tried in Figma's editor, ${how}, with the flag ${state}:`];
   lines.push(result.reads ? `- Code that reads it ran while the file opened, in ${result.reads} ${result.reads === 1 ? "place" : "places"}` : "- No code that reads it ran while the file opened, so what it does happens somewhere else");
   if (result.errors.length) lines.push(`- Errors only with it switched: ${quote(result.errors, 4)}`);
   if (result.appeared.length) lines.push(`- Text that appeared: ${quote(result.appeared)}`);
@@ -388,7 +459,7 @@ async function write(result, strings, out) {
   if (result.dropped.length) lines.push(`- Requests no longer made: ${result.dropped.slice(0, 10).join(", ")}`);
   if (result.console.length) lines.push(`- Console messages only with it switched: ${quote(result.console, 6)}`);
   const { box, share } = result.screen;
-  if (box) lines.push(`- The screen changed: ${(share * 100).toFixed(2)}% of it, in the ${box.w}×${box.h} area at ${box.x},${box.y} of a ${VIEWPORT.width}×${VIEWPORT.height} window (before and after attached)`);
+  if (box) lines.push(`- The screen changed most once it ${result.screen.step}: ${(share * 100).toFixed(2)}% of it, in the ${box.w}×${box.h} area at ${box.x},${box.y} of a ${VIEWPORT.width}×${VIEWPORT.height} window (before and after attached)`);
   if (result.ran.length) {
     lines.push(`- Code that ran only with it switched (${result.ran.length} places; the part between ⟦ ⟧ ran, after the code before it):`);
     for (const snippet of await snippets(result.ran, name, strings, MAX_NEW)) lines.push(`  ${snippet}`);
@@ -398,7 +469,7 @@ async function write(result, strings, out) {
     for (const snippet of await snippets(result.stopped, name, strings, MAX_LOST)) lines.push(`  ${snippet}`);
   }
   result.changed = LISTS.some((key) => result[key].length) || result.ran.length > 0 || result.stopped.length > 0 || !!box;
-  if (result.reads && !result.changed) lines.push("- Nothing else changed: not the screen, its text, the requests or the code that ran. What it does needs more than opening a file signed out");
+  if (result.reads && !result.changed) lines.push(`- Nothing else changed: not the screen, its text, the requests or the code that ran. What it does needs more than ${signedIn ? "this" : "opening a file signed out"}`);
   result.evidence = lines.join("\n");
   await fs.writeFile(path.join(out, `${name}.md`), `${result.evidence}\n`);
   const { ran, stopped, evidence, ...rest } = result;
@@ -412,12 +483,54 @@ function userAgentFor(version) {
   return `Mozilla/5.0 (${platform}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${major}.0.0.0 Safari/537.36`;
 }
 
+/** A window to sign in to a throwaway account in and open a file it can edit, which is kept */
+async function signIn() {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: false });
+  const context = await browser.newContext({ viewport: null, userAgent: userAgentFor(browser.version()), locale: "en-US" });
+  const page = await context.newPage();
+  await page.goto(`${ORIGIN}/login`);
+  log("Sign in to a throwaway Figma account in the window, with its email and password, then open a file it can edit");
+  log(`One way: open ${ORIGIN}${PUBLIC_FILE} and duplicate it to the account's drafts`);
+  const publicKey = PUBLIC_FILE.split("/")[2];
+  try {
+    for (;;) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      for (const tab of context.pages()) {
+        const match = new URL(tab.url()).pathname.match(/^\/design\/([A-Za-z0-9]+)(\/[^/?#]*)?/);
+        if (!match || match[1] === publicKey) continue;
+        const ready = await tab
+          .evaluate(() => {
+            const options = window.INITIAL_OPTIONS;
+            return !!options?.user_data?.id;
+          })
+          .catch(() => false);
+        if (!ready) continue;
+        await fs.mkdir(CACHE, { recursive: true });
+        const state = await context.storageState();
+        await fs.writeFile(SESSION, JSON.stringify({ file: match[0], state }), { mode: 0o600 });
+        log(`Kept the session and ${match[0]} in ${path.relative(ROOT, SESSION)}`);
+        return;
+      }
+      if (!browser.isConnected()) throw new Error("The window closed before a file was opened");
+    }
+  } finally {
+    await browser.close().catch(() => {});
+  }
+}
+
+if (process.argv.includes("--sign-in")) {
+  await signIn();
+  process.exit(0);
+}
+
+const signedIn = process.argv.includes("--signed-in");
+const session = signedIn ? JSON.parse(await fs.readFile(SESSION, "utf8").catch(() => { throw new Error("No session yet: run with --sign-in first"); })) : null;
 const catalog = await load();
 const names = pick(catalog);
 const out = path.resolve(arg("--out") ?? path.join(CACHE, "probe"));
 await fs.mkdir(out, { recursive: true });
 
-const editor = await downloadEditor([FILE, "/login"], path.join(CACHE, "editor"), { log });
+const editor = await downloadEditor([PUBLIC_FILE, "/login"], path.join(CACHE, "editor"), { log });
 const strings = editor.strings ? JSON.parse(await fs.readFile(editor.strings, "utf8")) : null;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, headless: true });
@@ -425,8 +538,12 @@ const userAgent = userAgentFor(browser.version());
 const page = await browser.newPage();
 const started = Date.now();
 try {
-  log(`Opening the file ${BASELINES} times as Figma sends it`);
-  const baselines = await Promise.all(Array.from({ length: BASELINES }, () => open(browser, userAgent)));
+  log(`Opening the file ${BASELINES} times as Figma sends it${signedIn ? ", signed in" : ""}`);
+  const parallel = signedIn ? PARALLEL_SIGNED_IN : PARALLEL;
+  const baselines = [];
+  for (let i = 0; i < BASELINES; i += parallel) {
+    baselines.push(...(await Promise.all(Array.from({ length: Math.min(parallel, BASELINES - i) }, () => open(browser, userAgent, null, session)))));
+  }
   // How much changes between two loads with nothing switched: the noise
   const noise = {
     code: codeOnlyIn(baselines[1], [baselines[0]]).length,
@@ -434,7 +551,7 @@ try {
     requests: minus(baselines[1].requests, baselines[0].requests).length,
   };
   log(`Noise between two plain loads: ${noise.code} code, ${noise.text} text, ${noise.requests} requests`);
-  await fs.writeFile(path.join(out, "baseline.png"), baselines[0].screenshot);
+  for (const [index, shot] of baselines[0].shots.entries()) await fs.writeFile(path.join(out, `baseline.${index}.png`), shot.png);
   const common = ranInAll(baselines);
 
   const results = [];
@@ -442,7 +559,7 @@ try {
   const worker = async () => {
     for (let name; (name = queue.shift()); ) {
       try {
-        const run = await open(browser, userAgent, name);
+        const run = await open(browser, userAgent, name, session);
         const result = await measure(run, baselines, common, page, out);
         results.push(result);
         log(`${name}: ${result.reads ? `read in ${result.reads} places` : "not read"}, ${result.ran.length} ran, ${result.stopped.length} stopped`);
@@ -452,7 +569,7 @@ try {
       }
     }
   };
-  await Promise.all(Array.from({ length: PARALLEL }, worker));
+  await Promise.all(Array.from({ length: parallel }, worker));
   withoutShared(results);
   // Code a flag that's never read changed is noise, kept until now to tell
   // what changes anyway. The engine's C++ reads some flags, which only the
