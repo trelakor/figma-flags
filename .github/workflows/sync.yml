@@ -1,9 +1,11 @@
 name: Sync flags
 
 on:
-  # Every 4 hours, at 23 past (UTC): 00:23, 04:23, 08:23, 12:23, 16:23, 20:23
+  # Every 4 hours, at 23 past (UTC). Only the 20:23 run describes new
+  # flags, so a day's new flags go to Claude together, which costs less
   schedule:
-    - cron: "23 */4 * * *"
+    - cron: "23 0,4,8,12,16 * * *"
+    - cron: "23 20 * * *"
   workflow_dispatch:
     inputs:
       describe:
@@ -26,6 +28,8 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       FIGMA_PUBLIC_FILE: ${{ vars.FIGMA_PUBLIC_FILE }}
+      # The daily run, or one started by hand
+      DESCRIBES: ${{ github.event_name != 'schedule' || github.event.schedule == '23 20 * * *' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -44,7 +48,7 @@ jobs:
 
       - name: Describe new flags
         id: describe
-        if: env.ANTHROPIC_API_KEY != '' && (steps.sync.outputs.undescribed != '0' || inputs.describe != '')
+        if: env.ANTHROPIC_API_KEY != '' && env.DESCRIBES == 'true' && (steps.sync.outputs.undescribed != '0' || inputs.describe != '')
         continue-on-error: true
         env:
           AGAIN: ${{ inputs.describe }}
@@ -77,7 +81,10 @@ jobs:
           git commit -q -m "$message"
           git push
 
+      # With a key, flags wait for the daily run, so they're only listed
+      # once that has had its go
       - name: List flags still to describe
+        if: env.ANTHROPIC_API_KEY == '' || env.DESCRIBES == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/pending.mjs
