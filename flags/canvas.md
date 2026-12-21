@@ -4,7 +4,7 @@
 
 | Flag | Title | What it does |
 | --- | --- | --- |
-| <a id="aaa_arc_sweeps"></a>`aaa_arc_sweeps` | Arc sweeps | Changes how the editor's engine handles arc sweeps, likely for ellipse arcs drawn on the canvas *(guessed from its name: only Figma's canvas engine reads it, which shows nothing more)* |
+| <a id="aaa_arc_sweeps"></a>`aaa_arc_sweeps` | Arc sweeps | Changes how the editor's engine handles arc sweeps, such as the arcs of ellipses drawn on the canvas *(guessed from its name: only Figma's canvas engine reads it, which shows nothing more)* |
 | <a id="blurred_image_placeholder_sg_population"></a>`blurred_image_placeholder_sg_population` | Blurred image placeholder data | Fills in the data the editor needs to show blurred placeholders for images that are still loading *(guessed from its name: only Figma's canvas engine reads it, which shows nothing more)* |
 | <a id="blurred_image_placeholders"></a>`blurred_image_placeholders` | Blurred image placeholders | Shows a blurred preview in place of images on the canvas while the full image loads *(guessed from its name: only Figma's canvas engine reads it, which shows nothing more)* |
 | <a id="canvas_hover_mouseover"></a>`canvas_hover_mouseover` | Canvas hover on mouseover | Changes how the canvas tracks hovering when the pointer moves over it *(guessed from its name: it's read outside Figma's web app, by its servers or other apps)* |

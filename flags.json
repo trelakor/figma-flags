@@ -79,7 +79,7 @@
   "flags": {
     "aaa_arc_sweeps": {
       "title": "Arc sweeps",
-      "description": "Changes how the editor's engine handles arc sweeps, likely for ellipse arcs drawn on the canvas",
+      "description": "Changes how the editor's engine handles arc sweeps, such as the arcs of ellipses drawn on the canvas",
       "area": "canvas",
       "confidence": "low",
       "basis": "engine",
@@ -232,7 +232,7 @@
     },
     "admin_recommended_skill_enablement": {
       "title": "Recommended skills for admins",
-      "description": "Recommends skills for admins to turn on for their organization, likely for Figma's AI features",
+      "description": "Recommends AI skills for admins to turn on for their organization",
       "area": "billing",
       "confidence": "low",
       "basis": "name",
@@ -790,7 +790,7 @@
     },
     "ai_assistant_fig_integration": {
       "title": "AI assistant integration",
-      "description": "Connects the AI assistant to another part of Figma, likely so it can work with Figma files directly",
+      "description": "Connects the AI assistant to Figma files so it can work with them directly",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -1465,7 +1465,7 @@
     },
     "al_constraintenforcer_analytics": {
       "title": "Auto layout constraint analytics",
-      "description": "Logs analytics about how the editor's engine enforces layout constraints, likely for auto layout",
+      "description": "Logs analytics about how the editor's engine enforces layout constraints, such as in auto layout",
       "area": "internal",
       "confidence": "low",
       "basis": "engine",
@@ -1474,7 +1474,7 @@
     },
     "al_v3_event_analytics": {
       "title": "Auto layout v3 analytics",
-      "description": "Logs analytics events from a newer version of the editor's layout engine, likely auto layout",
+      "description": "Logs analytics events from a newer version of the editor's auto layout engine",
       "area": "internal",
       "confidence": "low",
       "basis": "engine",
@@ -1564,7 +1564,7 @@
     },
     "antiabuse_openai_watchwood_trial": {
       "title": "OpenAI safety identity for signed-in users",
-      "description": "Fetches a safety identifier used with OpenAI's abuse checks for signed-in people, likely on trials",
+      "description": "Fetches a safety identifier used with OpenAI's abuse checks for signed-in people on trials",
       "area": "internal",
       "confidence": "medium",
       "basis": "code",
@@ -1924,7 +1924,7 @@
     },
     "assistant_new_lg_chat_threads_view": {
       "title": "New AI chat threads view",
-      "description": "Shows a new view of AI assistant chat threads, likely loaded through LiveGraph",
+      "description": "Shows a new view of AI assistant chat threads, loaded through LiveGraph",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -5047,7 +5047,7 @@
     },
     "desktop_show_connection_test": {
       "title": "Desktop connection test",
-      "description": "Passes a setting to the desktop app that shows a connection test, likely to check the app's network connection to Figma",
+      "description": "Passes a setting to the desktop app that shows a test of its network connection to Figma",
       "area": "apps",
       "confidence": "low",
       "basis": "code",
@@ -10060,7 +10060,7 @@
     },
     "geo_pipeline": {
       "title": "Geo pipeline",
-      "description": "Uses a geographic data pipeline on Figma's servers, likely for location-based handling of requests or data",
+      "description": "Uses a geographic data pipeline on Figma's servers to handle requests or data by location",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
