@@ -187,14 +187,22 @@ function ranCode(coverage) {
 }
 
 // Where the editor is gone through, signed in, each step from where the
-// last left off. Each ends with a screenshot and the text on screen
+// last left off. Each ends with a screenshot and the text on screen. Dev
+// Mode is last, as a free account gets a wall it can't leave by keyboard
+const LAYER = { x: VIEWPORT.width / 2, y: VIEWPORT.height / 2 - 50 };
 const TOUR = [
-  { step: "selected a layer", act: (page) => page.mouse.click(VIEWPORT.width / 2, VIEWPORT.height / 2 - 50) },
-  { step: "opened its context menu", act: (page) => page.mouse.click(VIEWPORT.width / 2, VIEWPORT.height / 2 - 50, { button: "right" }) },
+  { step: "selected a layer", act: (page) => page.mouse.click(LAYER.x, LAYER.y) },
+  { step: "opened its context menu", act: (page) => page.mouse.click(LAYER.x, LAYER.y, { button: "right" }) },
   { step: "opened Actions", act: async (page) => (await page.keyboard.press("Escape"), page.keyboard.press(`${MOD}+K`)) },
+  { step: "opened the Agents panel", act: async (page) => (await page.keyboard.press("Escape"), page.mouse.click(28, 150)) },
+  { step: "opened the Assets panel", act: (page) => page.mouse.click(28, 205) },
+  { step: "opened the Prototype tab", act: (page) => page.mouse.click(1299, 60) },
+  { step: "opened the main menu", act: (page) => page.mouse.click(28, 32) },
   { step: "switched to Dev Mode", act: async (page) => (await page.keyboard.press("Escape"), page.keyboard.press("Shift+D")) },
-  { step: "opened the main menu", act: async (page) => (await page.keyboard.press("Shift+D"), page.mouse.click(36, 36)) },
 ];
+// Loads before the baselines, signed in, as Figma changes what it shows an
+// account the first few times (tips, panels) and keeps that on its servers
+const WARM_UP = 2;
 
 /** One load of the file, with `flip` switched if given */
 async function open(browser, userAgent, flip = null, session = null) {
@@ -540,6 +548,7 @@ const started = Date.now();
 try {
   log(`Opening the file ${BASELINES} times as Figma sends it${signedIn ? ", signed in" : ""}`);
   const parallel = signedIn ? PARALLEL_SIGNED_IN : PARALLEL;
+  for (let i = 0; signedIn && i < WARM_UP; i++) await open(browser, userAgent, null, session);
   const baselines = [];
   for (let i = 0; i < BASELINES; i += parallel) {
     baselines.push(...(await Promise.all(Array.from({ length: Math.min(parallel, BASELINES - i) }, () => open(browser, userAgent, null, session)))));
