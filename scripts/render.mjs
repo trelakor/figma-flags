@@ -1,9 +1,10 @@
 // Writes the pages people read from flags.json and changes.json: a page
-// per area under flags/, CHANGELOG.md, and the counts in README.md
+// per area and one of experiments under flags/, CHANGELOG.md, and the
+// counts in README.md
 
 import fs from "node:fs/promises";
 import path from "node:path";
-import { AREAS, ROOT, load } from "./lib/catalog.mjs";
+import { AREAS, ROOT, activeExperiments, load, ownParts, readChanges } from "./lib/catalog.mjs";
 
 const DIR = path.join(ROOT, "flags");
 const cell = (text) => String(text ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -59,6 +60,37 @@ async function renderAreas(catalog) {
   return { index, active: active.length, removed: removed.length };
 }
 
+const experimentRow = (name, entry, last) => {
+  const { title, description } = describe(entry);
+  return `| <a id="${name}"></a>\`${name}\` | ${title} | ${description} | ${last} |`;
+};
+
+/** An experiment's row, then one for each part that's on or off by itself, named as Ligma does */
+function experimentRows(name, experiment, last) {
+  const parts = ownParts(experiment).map((part) => experimentRow(`${name}.${part}`, { ...experiment, ...experiment.parts[part], title: experiment.parts[part].title }, last));
+  return [experimentRow(name, experiment, last), ...parts];
+}
+
+async function renderExperiments(catalog) {
+  const active = activeExperiments(catalog).sort();
+  const removed = Object.keys(catalog.experiments).filter((name) => catalog.experiments[name].removed).sort();
+  const areaName = (experiment) => AREAS.find((area) => area.id === areaOf(experiment)).name;
+  const rows = (names, last) => names.flatMap((name) => experimentRows(name, catalog.experiments[name], last(catalog.experiments[name]))).join("\n");
+  const sections = [
+    "# Experiments",
+    `${active.length} experiments. These are Figma's A/B tests, which give some accounts what's described and leave the rest as they are. A name with a dot is one part of the experiment above it.`,
+    `| Experiment | Title | What it tries | Area |\n| --- | --- | --- | --- |\n${rows(active, areaName)}`,
+  ];
+  if (removed.length) {
+    sections.push(
+      "## Removed",
+      "Experiments Figma's code stopped reading, kept as they were last described.",
+      `| Experiment | Title | What it tried | Removed |\n| --- | --- | --- | --- |\n${rows(removed, (experiment) => experiment.removed)}`,
+    );
+  }
+  await fs.writeFile(path.join(DIR, "experiments.md"), `${sections.join("\n\n")}\n`);
+}
+
 const CHANGE_NAMES = {
   added: "Added",
   removed: "Removed",
@@ -66,20 +98,17 @@ const CHANGE_NAMES = {
 };
 
 async function renderChangelog(catalog) {
-  let changes = [];
-  try {
-    changes = JSON.parse(await fs.readFile(path.join(ROOT, "changes.json"), "utf8"));
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-  }
+  const changes = await readChanges();
   const dates = [...new Set(changes.map((change) => change.date))].sort().reverse();
   const sections = dates.map((date) => {
     const day = changes.filter((change) => change.date === date);
     const parts = [`## ${date}`];
-    const start = day.find((change) => change.change === "start");
-    if (start) parts.push(`Tracking began with ${start.count} flags.`);
-    for (const [kind, heading] of Object.entries(CHANGE_NAMES)) {
-      const names = [...new Set(day.filter((change) => change.change === kind).map((change) => change.name))].sort();
+    for (const start of day.filter((change) => change.change === "start")) {
+      parts.push(`Tracking began with ${start.count} ${start.kind === "experiment" ? "experiments" : "flags"}.`);
+    }
+    const named = (change, kind) => [...new Set(day.filter((each) => each.change === change && each.kind === kind).map((each) => each.name))].sort();
+    for (const [change, heading] of Object.entries(CHANGE_NAMES)) {
+      const names = named(change);
       if (!names.length) continue;
       const lines = names.map((name) => {
         const flag = catalog.flags[name];
@@ -89,19 +118,31 @@ async function renderChangelog(catalog) {
       });
       parts.push(`### ${heading} (${names.length})\n\n${lines.join("\n")}`);
     }
+    for (const [change, heading] of Object.entries(CHANGE_NAMES)) {
+      const names = named(change, "experiment");
+      if (!names.length) continue;
+      const lines = names.map((name) => {
+        const title = catalog.experiments[name]?.title;
+        return `- [\`${name}\`](flags/experiments.md#${name})${title ? `: ${title}` : ""}`;
+      });
+      parts.push(`### Experiments ${heading.toLowerCase()} (${names.length})\n\n${lines.join("\n")}`);
+    }
     return parts.join("\n\n");
   });
-  await fs.writeFile(path.join(ROOT, "CHANGELOG.md"), `# Changes\n\nWhat changed in the flags Figma sends, newest first, as seen every few hours.\n\n${sections.join("\n\n")}\n`);
+  await fs.writeFile(path.join(ROOT, "CHANGELOG.md"), `# Changes\n\nWhat changed in the flags Figma sends and the experiments its code reads, newest first, as seen every few hours.\n\n${sections.join("\n\n")}\n`);
 }
 
 async function renderReadme(catalog, { index, active, removed }) {
   const file = path.join(ROOT, "README.md");
   const readme = await fs.readFile(file, "utf8");
   const described = Object.values(catalog.flags).filter((flag) => !flag.removed && flag.title).length;
+  const experiments = activeExperiments(catalog);
   const rows = index.map(({ area, count, file: page }) => `| [${area.name}](flags/${page}) | ${count} |`);
   const block = [
     "<!-- counts -->",
     `${active} flags Figma sends now, ${described} of them described, and ${removed} it has stopped sending ([removed](flags/removed.md)). Last change ${catalog.updated ?? "not yet"}.`,
+    "",
+    `[${experiments.length} experiments](flags/experiments.md), Figma's A/B tests, ${experiments.filter((name) => catalog.experiments[name].title).length} of them described.`,
     "",
     "| Area | Flags |",
     "| --- | --- |",
@@ -113,6 +154,7 @@ async function renderReadme(catalog, { index, active, removed }) {
 
 const catalog = await load();
 const areas = await renderAreas(catalog);
+await renderExperiments(catalog);
 await renderChangelog(catalog);
 await renderReadme(catalog, areas);
-console.log(`Rendered ${areas.active} flags`);
+console.log(`Rendered ${areas.active} flags and ${activeExperiments(catalog).length} experiments`);

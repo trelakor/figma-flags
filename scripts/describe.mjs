@@ -1,5 +1,6 @@
 // Writes a title, description and area for flags that have none, from
-// Figma's own code, with Claude
+// Figma's own code, with Claude. With --experiments, for experiments, and
+// their parts, instead
 //
 //   node scripts/describe.mjs                 the flags with no title yet
 //   node scripts/describe.mjs --names a,b     these flags, again
@@ -8,22 +9,21 @@
 //   node scripts/describe.mjs --export dir    the batches as files, to describe by hand
 //   node scripts/describe.mjs --import dir    results written for those batches
 //   node scripts/describe.mjs --probe dir     with what probe.mjs saw trying them
+//   node scripts/describe.mjs --experiments   experiments, with any of these but --probe
 //
 // Flags edited by hand ("source": "human") are kept unless they're named
 // with --names. Needs ANTHROPIC_API_KEY, except for --export and --import
 
 import fs from "node:fs/promises";
 import path from "node:path";
-import { ROOT, activeNames, load, save, undescribed } from "./lib/catalog.mjs";
-import { buildContexts } from "./lib/context.mjs";
-import { downloadEditor } from "./lib/figma.mjs";
-import { SCHEMA, SYSTEM, flagBlock, tidy } from "./lib/prompt.mjs";
+import { ROOT, activeExperiments, activeNames, load, save, undescribed, undescribedExperiments } from "./lib/catalog.mjs";
+import { buildContexts, experimentContexts } from "./lib/context.mjs";
+import { editorExperiments } from "./lib/experiments.mjs";
+import { PAGES, downloadEditor } from "./lib/figma.mjs";
+import { EXPERIMENT_SCHEMA, EXPERIMENT_SYSTEM, SCHEMA, SYSTEM, experimentBlock, flagBlock, tidy, tidyExperiment } from "./lib/prompt.mjs";
 
-// A file anyone can view, to load Figma's editor from, and the sign-in
-// page for its own scripts. FIGMA_PUBLIC_FILE replaces the file
-const PAGES = [process.env.FIGMA_PUBLIC_FILE || "/design/IDVXk0yZaJ1CQvIZn14AkA/figma-design-system-sample", "/login"];
 const CACHE = path.join(ROOT, ".cache");
-const MODEL = process.env.FIGMA_FLAGS_MODEL || "claude-opus-5-5";
+const MODEL = process.env.FIGMA_FLAGS_MODEL || "claude-sonnet-5-6";
 const BATCH = 25;
 const PARALLEL = 4;
 
@@ -33,11 +33,34 @@ const arg = (name) => {
 };
 const log = (message) => console.log(message);
 
+const FLAGS = {
+  key: "flags",
+  system: SYSTEM,
+  schema: SCHEMA,
+  active: activeNames,
+  undescribed,
+  contexts: buildContexts,
+  block: (name, evidence) => flagBlock(name, evidence),
+  tidy: (entry) => tidy(entry),
+};
+const EXPERIMENTS = {
+  key: "experiments",
+  system: EXPERIMENT_SYSTEM,
+  schema: EXPERIMENT_SCHEMA,
+  active: activeExperiments,
+  undescribed: undescribedExperiments,
+  contexts: async (names, editor, options) => experimentContexts(names, await editorExperiments(editor), editor, options),
+  block: experimentBlock,
+  tidy: tidyExperiment,
+};
+const KIND = process.argv.includes("--experiments") ? EXPERIMENTS : FLAGS;
+
 function pick(catalog) {
+  const entries = catalog[KIND.key];
   const names = arg("--names");
-  if (names) return names.split(",").map((name) => name.trim()).filter((name) => catalog.flags[name]);
-  if (process.argv.includes("--all")) return activeNames(catalog).filter((name) => catalog.flags[name].source !== "human");
-  return undescribed(catalog);
+  if (names) return names.split(",").map((name) => name.trim()).filter((name) => entries[name]);
+  if (process.argv.includes("--all")) return KIND.active(catalog).filter((name) => entries[name].source !== "human");
+  return KIND.undescribed(catalog);
 }
 
 /** Batches of flags next to their neighbors by name, as related flags share prefixes */
@@ -49,7 +72,7 @@ function batches(names) {
 }
 
 function userMessage(batch, catalog, contexts) {
-  return `Describe these ${batch.length} flags.\n\n${batch.map((name) => flagBlock(name, contexts[name])).join("\n\n")}`;
+  return `Describe these ${batch.length} ${KIND.key}.\n\n${batch.map((name) => KIND.block(name, contexts[name], catalog[KIND.key][name])).join("\n\n")}`;
 }
 
 /** The message with the screenshots of what changed when flags were tried */
@@ -86,12 +109,19 @@ function apply(catalog, batch, entries, contexts) {
   let kept = 0;
   for (const entry of entries ?? []) {
     if (!batch.includes(entry?.name)) continue;
-    const result = tidy(entry);
+    const target = catalog[KIND.key][entry.name];
+    const result = KIND.tidy(entry, target);
     if (result.error) {
       log(`Skipped ${entry.name}: ${result.error}`);
       continue;
     }
-    Object.assign(catalog.flags[entry.name], result, {
+    // One written by hand only gets the text of parts that are new
+    if (target.source === "human" && KIND === EXPERIMENTS && !arg("--names")) {
+      for (const [part, value] of Object.entries(result.parts)) if (!target.parts[part].title) target.parts[part] = value;
+      kept++;
+      continue;
+    }
+    Object.assign(target, result, {
       basis: contexts[entry.name]?.basis ?? "name",
       source: "ai",
     });
@@ -102,7 +132,7 @@ function apply(catalog, batch, entries, contexts) {
 
 async function evidence(names) {
   const editor = await downloadEditor(PAGES, path.join(CACHE, "editor"), { log });
-  return buildContexts(names, editor, { log });
+  return KIND.contexts(names, editor, { log });
 }
 
 async function describeWithClaude(catalog, names, contexts) {
@@ -120,14 +150,15 @@ async function describeWithClaude(catalog, names, contexts) {
           max_tokens: 16000,
           betas: ["server-side-fallback-2026-07-01"],
           fallbacks: "default",
-          output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
-          system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+          output_config: { effort: "medium", format: { type: "json_schema", schema: KIND.schema } },
+          system: [{ type: "text", text: KIND.system, cache_control: { type: "ephemeral" } }],
           messages: [{ role: "user", content: await userContent(batch, catalog, contexts) }],
         });
         if (response.stop_reason === "refusal") throw new Error(`declined (${response.stop_details?.category ?? "no category"})`);
+        if (response.stop_reason === "schema_enforcement_failed") throw new Error("didn't answer in the format asked for");
         if (response.stop_reason === "max_tokens") throw new Error("ran out of tokens");
         const text = response.content.filter((block) => block.type === "text").map((block) => block.text).join("");
-        const kept = apply(catalog, batch, JSON.parse(text).flags, contexts);
+        const kept = apply(catalog, batch, JSON.parse(text)[KIND.key], contexts);
         done += kept;
         log(`${batch[0]}…: ${kept} of ${batch.length}`);
         // Saved as it goes, so a failure later keeps what's done
@@ -144,7 +175,7 @@ async function describeWithClaude(catalog, names, contexts) {
 
 async function exportBatches(catalog, names, contexts, dir) {
   await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(path.join(dir, "INSTRUCTIONS.md"), `${SYSTEM}\n\nAnswer with JSON matching this schema, in a file named like the batch with .json:\n\n${JSON.stringify(SCHEMA, null, 2)}\n`);
+  await fs.writeFile(path.join(dir, "INSTRUCTIONS.md"), `${KIND.system}\n\nAnswer with JSON matching this schema, in a file named like the batch with .json:\n\n${JSON.stringify(KIND.schema, null, 2)}\n`);
   const list = batches(names);
   for (const [index, batch] of list.entries()) {
     const images = batch.filter((name) => contexts[name]?.images?.length).map((name) => `- ${name}: ${contexts[name].images.join(", ")}`);
@@ -161,8 +192,8 @@ async function importResults(catalog, dir) {
   for (const file of (await fs.readdir(dir)).filter((file) => /^\d+\.json$/.test(file)).sort()) {
     const batchText = await fs.readFile(path.join(dir, file.replace(/\.json$/, ".md")), "utf8");
     const batch = [...batchText.matchAll(/^## (\S+)$/gm)].map((match) => match[1]);
-    const { flags } = JSON.parse(await fs.readFile(path.join(dir, file), "utf8"));
-    const kept = apply(catalog, batch, flags, bases);
+    const answer = JSON.parse(await fs.readFile(path.join(dir, file), "utf8"));
+    const kept = apply(catalog, batch, answer[KIND.key], bases);
     if (kept < batch.length) log(`${file}: ${kept} of ${batch.length}`);
     done += kept;
   }
@@ -181,7 +212,7 @@ if (importDir) {
     log("Nothing to describe");
   } else {
     const contexts = await evidence(names);
-    if (arg("--probe")) await addTried(contexts, path.resolve(arg("--probe")));
+    if (arg("--probe") && KIND === FLAGS) await addTried(contexts, path.resolve(arg("--probe")));
     const exportDir = arg("--export");
     if (exportDir) {
       await exportBatches(catalog, names, contexts, path.resolve(exportDir));

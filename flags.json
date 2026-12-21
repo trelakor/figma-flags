@@ -4,7 +4,12 @@
   "counts": {
     "active": 2082,
     "removed": 0,
-    "described": 2082
+    "described": 2082,
+    "experiments": {
+      "active": 66,
+      "removed": 0,
+      "described": 0
+    }
   },
   "areas": [
     {
@@ -18813,6 +18818,714 @@
       "confidence": "high",
       "basis": "code",
       "source": "ai",
+      "added": "2026-12-21"
+    }
+  },
+  "experiments": {
+    "GM-TierUpgrades-2026Q3-XP-AutoOpenQuickAction": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "aqua_enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "GM-TierUpgrades-2026Q4-XP-AgentOnboarding": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "GM-TierUpgrades-2026Q4-XP-McpEntrypoints": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "variant": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "GM-TierUpgrades-2026Q4-XP-SuggestedNextSteps": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "assets_panel_visual_search": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "variant": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "autosuggest_text_holdout": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "autoxp_make_file_browser_prompt_cta-5": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "variant": {
+          "type": "number"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "autoxp_uub_file_browser_upgrade_cta-2": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "variant": {
+          "type": "number"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "cmty_category_page_modular_content": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "cmty_riffs_feed_comment_count": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "community_shelf_on_file_browser_search_result_page": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "shelf_type": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "edu_domain_nux": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "edu_expiry_revamp": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "edu_plan_selection_cross_grade": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_aa_test_file_browser_view": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {},
+      "added": "2026-12-21"
+    },
+    "exp_aa_test_fullscreen_view": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {},
+      "added": "2026-12-21"
+    },
+    "exp_aa_test_org_drafts": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {},
+      "added": "2026-12-21"
+    },
+    "exp_aa_test_teamid_fullscreen_menu": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {},
+      "added": "2026-12-21"
+    },
+    "exp_admin_ai_credit_widget_redesign": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_agent_library_review": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_ai_addon_requests_in_platform": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_ai_addon_requests_low_credits": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_annotations_refresh_view_permissions": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {},
+      "added": "2026-12-21"
+    },
+    "exp_asset_search_refactor": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "use_refactor": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_cmty_category_navigation_links_logged_in": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enable_category_links": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_cmty_search_experience": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "disable_live_updates": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_combined_admin_dashboard": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_dashboard_visual_stacking": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_drafts_page_limit_v1": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "apply_drafts_page_limit": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_fb_plan_scoped_ia": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "is_plan_scoped": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_mcp_codex_upsells": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "show_upsell": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_mcp_unified_login": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {},
+      "added": "2026-12-21"
+    },
+    "exp_mobile_web_public_file_signup_optimization": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "variant": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_one_agent_ergonomics": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": null
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_prototyping_reorder_actions": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "new_ordering": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_scim_group": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_signup_optimization_deferred_password": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_skills_growth": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_specs_auto_open_agent": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_specs_long_agent_nudge": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "exp_specs_long_paste_nudge": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {},
+      "added": "2026-12-21"
+    },
+    "exp_text_tools_replacement_in_agent": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-2026q4-xp-linkonprocheckout": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enable_link": {
+          "type": "boolean"
+        },
+        "update_email": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-2027q1-xp-aiaddoninprocheckout": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-adoption-2026q4-xp-gen1agentsummary": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-adoption-2026q4-xp-nux-prompt-box-followup": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "variant": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-expansion-2026q4-xp-agent-connectors-suggestion": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-expansion-2026q4-xp-agent-design-empty-state-curation_v1": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-expansion-2026q4-xp-agent-prompt-box-all": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-expansion-2026q4-xp-at-figma-comments": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-gap-2026h2-curator-holdout-plankey": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "in_holdout": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-tierupgrades-2026q2-xp-removemakedesignpaywall": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "variant": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-tierupgrades-2026q3-exp-agentstartersparkleauto": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-tierupgrades-2026q3-exp-producticontooltip": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-tierupgrades-2026q3-npt-addon": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-tierupgrades-2026q3-xp-agentautoprompt": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-tierupgrades-2026q4-paidupselladvancedprototyping": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-tierupgrades-2026q4-xp-removestarterdailyailimit": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "gm-tierupgrades-2026q4-xp-starterenableadvancedprototyping": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "loaf_holdout_aa_exp": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {},
+      "added": "2026-12-21"
+    },
+    "mcp_app_limited_dev_mode_experiment": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "mirror_debounce_exp": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "debounce_ms": {
+          "type": "number"
+        },
+        "max_debounce_wait_ms": {
+          "type": "number"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "seat_cost_transparency_org": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "variant": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "seat_cost_transparency_team": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "variant": {
+          "type": "string"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "usage_insights_addon_flyout": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "added": "2026-12-21"
+    },
+    "usage_insights_ai_credits_table_flyout": {
+      "title": null,
+      "description": null,
+      "area": null,
+      "parts": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
       "added": "2026-12-21"
     }
   }

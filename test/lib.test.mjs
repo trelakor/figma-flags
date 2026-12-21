@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { record } from "../scripts/experiments.mjs";
+import { ownParts, undescribedExperiments } from "../scripts/lib/catalog.mjs";
+import { findExperiments } from "../scripts/lib/experiments.mjs";
 import { initialOptions, pageFlags, runtimeChunks } from "../scripts/lib/figma.mjs";
-import { tidy } from "../scripts/lib/prompt.mjs";
+import { tidy, tidyExperiment } from "../scripts/lib/prompt.mjs";
 
 test("reads every flag a page names, on or off", () => {
   const html = `<script nonce="x" type="application/json" data-initial>${JSON.stringify({
@@ -26,4 +29,67 @@ test("tidies a description to the house style", () => {
   assert.equal(tidy({ ...base, title: "Pen", description: "Adds a pen, going by the name" }).description, "Adds a pen");
   assert.equal(tidy({ ...base, title: "Pen", description: "Likely adds a pen" }).description, "Adds a pen");
   assert.ok(tidy({ ...base, title: "Pen", description: "x", area: "nope" }).error);
+});
+
+const READER = '1(e,t,n){function S(e){return T(e,"getExperiment",!1)}function k(e){return T(e,"useExperiment",!1)}n.d(t,{F5:()=>S,sb:()=>d.s},{I7:k})}';
+const file = (name, ...modules) => ({ file: name, text: `x({${modules.join(",")}})` });
+const partsOf = (found) => Object.fromEntries(Object.entries(found).map(([name, { parts }]) => [name, parts]));
+
+test("finds experiments, however Figma's code reads them", () => {
+  const found = findExperiments([
+    file("a.js", READER, '2(e,t,n){let q="aqua_enabled";n.d(t,{L4:()=>r,VK:()=>q},{q5:"exp_literal"});let r="exp_kept"}'),
+    file(
+      "b.js",
+      // Two hooks one after the other, with the same minified names
+      '3(e,t,n){var x=n(1);function a(){let{getConfig:e}=(0,x.I7)("exp_one");return u(()=>e().get("one_part",!1),[e])}function b(){let{getConfig:e}=(0,x.I7)("exp_two",!0);return u(()=>e().get("variant","control"),[e])}n.d(t,{A:()=>a})}',
+      '4(e,t,n){var x=n(1),y=n(2),z=n(3);let o=(0,x.F5)(y.L4,!0).get(y.VK,!1),p=v.getExperimentBoolean(y.q5,"enabled",!1),w=(0,z.A)()}',
+      // Not an experiment: another export, a minified name's other string, another module's I7
+      '5(e,t,n){var x=n(1),y=n(9);let t="SLIDE";(0,x.sb)("exp_no"),(0,x.F5)(t),(0,y.I7)("exp_other")}',
+      '6(e,t,n){a={type:"experiment",experimentName:"exp_view",defaults:{enabled:!1,limit:3}}}',
+    ),
+  ]);
+  assert.deepEqual(partsOf(found), {
+    exp_one: { one_part: "boolean" },
+    exp_two: { variant: "string" },
+    exp_kept: { aqua_enabled: "boolean" },
+    exp_literal: { enabled: "boolean" },
+    exp_view: { enabled: "boolean", limit: "number" },
+  });
+  // Used where the function that reads it is
+  assert.equal(found.exp_one.uses.length, 1);
+  assert.throws(() => findExperiments([file("a.js", "2(e,t,n){}")]));
+});
+
+test("records experiments added, changed, removed and back", () => {
+  const found = (...names) => Object.fromEntries(names.map((name) => [name, { parts: { enabled: "boolean" } }]));
+  const all = Array.from({ length: 12 }, (_, i) => `exp_${i}`);
+  const catalog = { experiments: {} };
+  const go = (experiments, date, complete = true) => record(catalog, experiments, { date, complete });
+  assert.deepEqual(go(found(...all), "1").events, [{ date: "1", change: "start", kind: "experiment", count: 12 }]);
+  assert.deepEqual(go(found(...all), "2"), { events: [], edited: false });
+  // Some code missing says nothing of what isn't in it
+  assert.deepEqual(go(found(...all.slice(1)), "3", false).events, []);
+  assert.deepEqual(go(found(...all.slice(1)), "4").events.map(({ name, change }) => [name, change]), [["exp_0", "removed"]]);
+  assert.equal(catalog.experiments.exp_0.removed, "4");
+  assert.deepEqual(go(found(...all, "exp_new"), "5").events.map(({ name, change }) => [name, change]), [["exp_0", "returned"], ["exp_new", "added"]]);
+  assert.throws(() => go(found("exp_0"), "6"));
+  for (const experiment of Object.values(catalog.experiments)) experiment.title = "Done";
+  assert.deepEqual(undescribedExperiments(catalog), []);
+  // A new part to describe
+  const next = found(...all, "exp_new");
+  next.exp_1 = { parts: { enabled: "boolean", banner: "boolean", variant: "string" } };
+  assert.deepEqual(go(next, "7"), { events: [], edited: true });
+  assert.deepEqual(ownParts(catalog.experiments.exp_1), ["banner"]);
+  assert.deepEqual(undescribedExperiments(catalog), ["exp_1"]);
+});
+
+test("tidies an experiment with its parts", () => {
+  const experiment = { parts: { enabled: { type: "boolean" }, banner: { type: "boolean" }, variant: { type: "string" } } };
+  const entry = { title: "New banner", description: "Shows a banner.", area: "ui", confidence: "high" };
+  assert.deepEqual(tidyExperiment({ ...entry, parts: [{ name: "banner", title: "Banner", description: "Adds it." }, { name: "nope", title: "x", description: "y" }] }, experiment), {
+    ...entry,
+    description: "Shows a banner",
+    parts: { enabled: { type: "boolean" }, banner: { type: "boolean", title: "Banner", description: "Adds it" }, variant: { type: "string" } },
+  });
+  assert.ok(tidyExperiment({ ...entry, parts: [] }, experiment).error);
 });

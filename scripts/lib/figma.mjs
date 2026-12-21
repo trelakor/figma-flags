@@ -4,6 +4,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
+// A file anyone can view, to load Figma's editor from, and the sign-in
+// page for its own scripts. FIGMA_PUBLIC_FILE replaces the file
+export const PAGES = [process.env.FIGMA_PUBLIC_FILE || "/design/IDVXk0yZaJ1CQvIZn14AkA/figma-design-system-sample", "/login"];
 export const ORIGIN = "https://www.figma.com";
 const ASSETS = `${ORIGIN}/webpack-artifacts/assets/`;
 const USER_AGENT =
@@ -119,6 +122,7 @@ async function downloadAll(urls, dir, name, log) {
   await fs.mkdir(dir, { recursive: true });
   const paths = [];
   let fetched = 0;
+  let missing = 0;
   const queue = [...urls];
   const worker = async () => {
     for (let url; (url = queue.shift()); ) {
@@ -130,7 +134,10 @@ async function downloadAll(urls, dir, name, log) {
           log(`Skipped ${url}: ${error.message}`);
           return null;
         });
-        if (!response?.ok) continue;
+        if (!response?.ok) {
+          missing++;
+          continue;
+        }
         await fs.writeFile(target, Buffer.from(await response.arrayBuffer()));
         fetched++;
       }
@@ -139,14 +146,15 @@ async function downloadAll(urls, dir, name, log) {
   };
   await Promise.all(Array.from({ length: 12 }, worker));
   log(`${fetched} new, ${paths.length - fetched} kept`);
-  return paths.sort();
+  return { paths: paths.sort(), missing };
 }
 
 /**
  * Downloads Figma's editor into `dir`: every script, its WebAssembly and
  * its English strings. Files already there are kept, as their names change
  * with their contents. `pathname` is a file anyone can view, which loads
- * the editor; a sign-in page also adds its own scripts
+ * the editor; a sign-in page also adds its own scripts. `missing` is how
+ * many scripts couldn't be fetched
  */
 export async function downloadEditor(pathnames, dir, { log = () => {} } = {}) {
   const scripts = new Set();
@@ -165,9 +173,9 @@ export async function downloadEditor(pathnames, dir, { log = () => {} } = {}) {
   }
   if (![...scripts].some((file) => file.startsWith("figma_app-"))) throw new Error("No page loaded Figma's editor");
   log(`Editor: ${scripts.size} scripts, ${wasm.size} WebAssembly files`);
-  const js = await downloadAll([...scripts].map((file) => ASSETS + file), path.join(dir, "js"), (url) => url.slice(ASSETS.length), log);
-  const wasmPaths = await downloadAll([...wasm], path.join(dir, "wasm"), (url) => url.split("/").slice(-3).join("-"), log);
+  const { paths: js, missing } = await downloadAll([...scripts].map((file) => ASSETS + file), path.join(dir, "js"), (url) => url.slice(ASSETS.length), log);
+  const { paths: wasmPaths } = await downloadAll([...wasm], path.join(dir, "wasm"), (url) => url.split("/").slice(-3).join("-"), log);
   let stringsPath = null;
-  if (strings) [stringsPath] = await downloadAll([ASSETS + strings], dir, () => strings, log);
-  return { js, wasm: wasmPaths, strings: stringsPath };
+  if (strings) [stringsPath] = (await downloadAll([ASSETS + strings], dir, () => strings, log)).paths;
+  return { js, wasm: wasmPaths, strings: stringsPath, missing };
 }

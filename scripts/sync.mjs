@@ -6,23 +6,12 @@
 // `--from` reads `{ name: value }` from a file instead of figma.com, for tests
 
 import fs from "node:fs/promises";
-import path from "node:path";
-import { ROOT, load, save, today, undescribed } from "./lib/catalog.mjs";
+import { load, readChanges, save, today, undescribed, writeChanges } from "./lib/catalog.mjs";
 import { readPage } from "./lib/figma.mjs";
 
 // Signed out, the sign-in page has every flag. Its values aren't kept, as
 // they're only what Figma gives that page, and an account can get others
 const PAGE = "/login";
-const CHANGES = path.join(ROOT, "changes.json");
-
-async function readChanges() {
-  try {
-    return JSON.parse(await fs.readFile(CHANGES, "utf8"));
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-    return [];
-  }
-}
 
 export async function sync({ from } = {}) {
   let flags;
@@ -65,7 +54,7 @@ export async function sync({ from } = {}) {
     catalog.updated = date;
     catalog.release = release ?? catalog.release;
     await save(catalog);
-    await fs.writeFile(CHANGES, `${JSON.stringify([...events, ...changes], null, 2)}\n`);
+    await writeChanges([...events, ...changes]);
   }
   return { events, undescribed: undescribed(catalog) };
 }

@@ -25,6 +25,16 @@ export function withStrings(snippet, strings) {
   });
 }
 
+async function readStrings(editor, log) {
+  if (!editor.strings) return null;
+  try {
+    return JSON.parse(await fs.readFile(editor.strings, "utf8"));
+  } catch (error) {
+    log(`Couldn't read Figma's strings: ${error.message}`);
+    return null;
+  }
+}
+
 /**
  * Where a flag was found: "code" in Figma's JavaScript, "engine" only in
  * the editor's C++ engine (its WebAssembly), which says nothing more about
@@ -40,14 +50,7 @@ export async function buildContexts(names, editor, { log = () => {} } = {}) {
   const pattern = namePattern(names);
   const hits = new Map(names.map((name) => [name, { js: [], wasm: false }]));
   const displayNames = {};
-  let strings = null;
-  if (editor.strings) {
-    try {
-      strings = JSON.parse(await fs.readFile(editor.strings, "utf8"));
-    } catch (error) {
-      log(`Couldn't read Figma's strings: ${error.message}`);
-    }
-  }
+  const strings = await readStrings(editor, log);
 
   for (const file of editor.js) {
     const text = await fs.readFile(file, "utf8");
@@ -99,6 +102,38 @@ export async function buildContexts(names, editor, { log = () => {} } = {}) {
     let context = parts.join("\n\n");
     if (context.length > MAX_CONTEXT) context = `${context.slice(0, MAX_CONTEXT)}…`;
     contexts[name] = { context, inCode: js.length > 0 || wasm, basis: basisOf(js.length > 0, wasm), displayName: displayNames[name] ?? null };
+  }
+  return contexts;
+}
+
+/** What Figma's code says about each of `names`, from where `found` (`editorExperiments`) has them read and used */
+export async function experimentContexts(names, found, editor, { log = () => {} } = {}) {
+  const strings = await readStrings(editor, log);
+  const texts = new Map();
+  const textOf = async (file) => {
+    if (!texts.has(file)) texts.set(file, await fs.readFile(file, "utf8"));
+    return texts.get(file);
+  };
+  const contexts = {};
+  for (const name of names) {
+    const { parts = {}, reads = [], uses = [] } = found[name] ?? {};
+    const lines = Object.entries(parts).map(([part, type]) => `${part} (${type ?? "unknown type"})`);
+    const out = [lines.length ? `Parts: ${lines.join(", ")}` : "Parts: none the code asks for"];
+    const seen = [];
+    for (const [label, places] of [["Read here", reads], ["Used here", uses]]) {
+      let shown = 0;
+      for (const { file, index } of places) {
+        // Files of Figma's other pages repeat the same code
+        const text = await textOf(file);
+        const snippet = text.slice(Math.max(0, index - SNIPPET), index + SNIPPET * 1.5).replace(/\s+/g, " ");
+        const core = text.slice(index, index + 60);
+        if (shown >= MAX_SNIPPETS / 2 || seen.includes(core)) continue;
+        seen.push(core);
+        shown++;
+        out.push(`${label}:\n${withStrings(snippet, strings)}`);
+      }
+    }
+    contexts[name] = { context: out.join("\n\n"), basis: "code" };
   }
   return contexts;
 }

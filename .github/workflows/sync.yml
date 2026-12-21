@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       describe:
-        description: Flags to describe again, comma separated, or "all"
+        description: Flags or experiments to describe again, comma separated, or "all" flags
         required: false
         default: ""
 
@@ -46,6 +46,14 @@ jobs:
         id: sync
         run: node scripts/sync.mjs
 
+      # Their names are only in the editor's code, a big download, so they're
+      # read once a day
+      - name: Read Figma's experiments
+        id: experiments
+        if: env.DESCRIBES == 'true'
+        continue-on-error: true
+        run: node scripts/experiments.mjs
+
       - name: Describe new flags
         id: describe
         if: env.ANTHROPIC_API_KEY != '' && env.DESCRIBES == 'true' && (steps.sync.outputs.undescribed != '0' || inputs.describe != '')
@@ -61,20 +69,34 @@ jobs:
             node scripts/describe.mjs
           fi
 
+      - name: Describe new experiments
+        if: env.ANTHROPIC_API_KEY != '' && env.DESCRIBES == 'true' && ((steps.experiments.outputs.undescribed || '0') != '0' || inputs.describe != '')
+        continue-on-error: true
+        env:
+          AGAIN: ${{ inputs.describe }}
+        run: |
+          if [ -n "$AGAIN" ] && [ "$AGAIN" != "all" ]; then
+            node scripts/describe.mjs --experiments --names "$AGAIN"
+          else
+            node scripts/describe.mjs --experiments
+          fi
+
       - name: Write the pages
         run: node scripts/render.mjs
 
       - name: Commit
         env:
-          SUMMARY: ${{ steps.sync.outputs.summary }}
+          FLAGS: ${{ steps.sync.outputs.summary }}
+          EXPERIMENTS: ${{ steps.experiments.outputs.summary }}
         run: |
           git add -A flags.json changes.json CHANGELOG.md README.md flags
           if git diff --cached --quiet; then
             echo "Nothing changed"
             exit 0
           fi
+          SUMMARY="$FLAGS${FLAGS:+${EXPERIMENTS:+, }}$EXPERIMENTS"
           described=$(git diff --cached -U0 flags.json | grep -c '^+ *"title": "' || true)
-          message="chore(flags): ${SUMMARY:-describe $described flags}"
+          message="chore(flags): ${SUMMARY:-describe $described entries}"
           if [ -n "$SUMMARY" ] && [ "$described" != "0" ]; then message="$message, $described described"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,5 +1,6 @@
-// flags.json: every flag Figma has sent since tracking began, with what it
-// does. See the README for its fields
+// flags.json: every flag Figma has sent since tracking began, and every
+// experiment its code has read, with what they do. See the README for its
+// fields
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -7,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const CATALOG = path.join(ROOT, "flags.json");
+const CHANGES = path.join(ROOT, "changes.json");
 
 // Areas of Figma, as Ligma groups flags
 export const AREAS = [
@@ -34,36 +36,67 @@ export const today = () => new Date().toISOString().slice(0, 10);
 
 export async function load() {
   try {
-    return JSON.parse(await fs.readFile(CATALOG, "utf8"));
+    return { experiments: {}, ...JSON.parse(await fs.readFile(CATALOG, "utf8")) };
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
-    return { updated: null, release: null, areas: AREAS, flags: {} };
+    return { updated: null, release: null, areas: AREAS, flags: {}, experiments: {} };
   }
 }
 
 // Keys in a fixed order and flags by name, so a change is a small diff
-const FIELDS = ["title", "description", "area", "confidence", "basis", "source", "added", "removed"];
+const FIELDS = ["title", "description", "area", "confidence", "basis", "parts", "source", "added", "removed"];
+const PART_FIELDS = ["type", "title", "description"];
+
+const pickFields = (entry, fields) => Object.fromEntries(fields.filter((field) => entry[field] !== undefined).map((field) => [field, entry[field]]));
+const sorted = (entries, each) => Object.fromEntries(Object.keys(entries).sort().map((name) => [name, each(entries[name])]));
+const counts = (entries, isDescribed) => {
+  const active = Object.values(entries).filter((entry) => !entry.removed);
+  return { active: active.length, removed: Object.keys(entries).length - active.length, described: active.filter(isDescribed).length };
+};
 
 export async function save(catalog) {
-  const flags = {};
-  for (const name of Object.keys(catalog.flags).sort()) {
-    const flag = catalog.flags[name];
-    flags[name] = Object.fromEntries(FIELDS.filter((field) => flag[field] !== undefined).map((field) => [field, flag[field]]));
-  }
-  const active = Object.values(flags).filter((flag) => !flag.removed);
+  const flags = sorted(catalog.flags, (flag) => pickFields(flag, FIELDS));
+  const experiments = sorted(catalog.experiments, (experiment) => ({
+    ...pickFields(experiment, FIELDS),
+    parts: sorted(experiment.parts, (part) => pickFields(part, PART_FIELDS)),
+  }));
   const out = {
     updated: catalog.updated,
     release: catalog.release,
-    counts: {
-      active: active.length,
-      removed: Object.keys(flags).length - active.length,
-      described: active.filter((flag) => flag.title).length,
-    },
+    counts: { ...counts(flags, (flag) => flag.title), experiments: counts(experiments, isDescribed) },
     areas: AREAS,
     flags,
+    experiments,
   };
   await fs.writeFile(CATALOG, `${JSON.stringify(out, null, 2)}\n`);
 }
+
+/** What changed over time, newest first */
+export async function readChanges() {
+  try {
+    return JSON.parse(await fs.readFile(CHANGES, "utf8"));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    return [];
+  }
+}
+
+export const writeChanges = (changes) => fs.writeFile(CHANGES, `${JSON.stringify(changes, null, 2)}\n`);
+
+/**
+ * An experiment's parts that need a title and a description of their own:
+ * those that are on or off, except `enabled`, which is the experiment
+ */
+export const ownParts = (experiment) =>
+  Object.keys(experiment.parts).filter((part) => part !== "enabled" && [null, "boolean"].includes(experiment.parts[part].type));
+
+const isDescribed = (experiment) => !!experiment.title && ownParts(experiment).every((part) => experiment.parts[part].title);
+
+/** Experiments Figma's code reads now, by name */
+export const activeExperiments = (catalog) => Object.keys(catalog.experiments).filter((name) => !catalog.experiments[name].removed);
+
+/** Active experiments with nothing written for them, or for a part of them, yet */
+export const undescribedExperiments = (catalog) => activeExperiments(catalog).filter((name) => !isDescribed(catalog.experiments[name]));
 
 /** Flags Figma sends now, by name */
 export const activeNames = (catalog) => Object.keys(catalog.flags).filter((name) => !catalog.flags[name].removed);
