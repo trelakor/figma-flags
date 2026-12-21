@@ -7,7 +7,7 @@ export const SYSTEM = `You write the titles and descriptions for Figma's feature
 
 Figma turns its features on and off for each account with feature flags (Statsig gates). It names them for its engineers, like "ui3p_collab_tool_shortcuts_in_fd", and publishes no descriptions. A catalog you're writing for lets people who switch these flags in a desktop app for Figma see what each one does.
 
-For each flag you get its name, whether Figma turns it on for everyone signed out, and evidence from Figma's own client code: minified JavaScript around the places it's read, with the English text of interface strings it shows written next to their keys as /* "text" */ comments. Some flags are only read by the editor's C++ engine, which gives nothing but the name, and some aren't in the client at all, as they're read on Figma's servers or in other apps. Read the code: what's inside the condition the flag guards, which component or feature it's in, which interface strings show with it, which other flags sit next to it.
+For each flag you get its name and evidence from Figma's own client code: minified JavaScript around the places it's read, with the English text of interface strings it shows written next to their keys as /* "text" */ comments. Some flags are only read by the editor's C++ engine, which gives nothing but the name, and some aren't in the client at all, as they're read on Figma's servers or in other apps. Read the code: what's inside the condition the flag guards, which component or feature it's in, which interface strings show with it, which other flags sit next to it.
 
 Write for each flag:
 
@@ -23,8 +23,8 @@ Abbreviations in names that are known: ui3 and ui3p are the UI3 interface, fd is
 When the evidence is only the name, still write the most likely reading of it, keep the description general, and set confidence to "low". Return one entry for every flag you were given, with its exact name.`;
 
 /** A flag's evidence, as the model reads it */
-export function flagBlock(name, { default: on }, evidence) {
-  const lines = [`## ${name}`, `On for everyone signed out: ${on ? "yes" : "no"}`];
+export function flagBlock(name, evidence) {
+  const lines = [`## ${name}`];
   if (evidence?.context) lines.push(evidence.context);
   else lines.push("Not in Figma's client code. Only the name to go on");
   return lines.join("\n");

@@ -48,7 +48,7 @@ function batches(names) {
 }
 
 function userMessage(batch, catalog, contexts) {
-  return `Describe these ${batch.length} flags.\n\n${batch.map((name) => flagBlock(name, catalog.flags[name], contexts[name])).join("\n\n")}`;
+  return `Describe these ${batch.length} flags.\n\n${batch.map((name) => flagBlock(name, contexts[name])).join("\n\n")}`;
 }
 
 /** Puts what was written for `batch` into the catalog. Returns how many were kept */

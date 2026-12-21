@@ -42,7 +42,7 @@ export async function load() {
 }
 
 // Keys in a fixed order and flags by name, so a change is a small diff
-const FIELDS = ["title", "description", "area", "confidence", "basis", "source", "default", "added", "removed"];
+const FIELDS = ["title", "description", "area", "confidence", "basis", "source", "added", "removed"];
 
 export async function save(catalog) {
   const flags = {};

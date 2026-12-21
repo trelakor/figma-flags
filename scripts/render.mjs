@@ -17,12 +17,12 @@ function describe(flag) {
 function table(names, catalog, { removed = false } = {}) {
   const head = removed
     ? "| Flag | Title | What it did | Removed |\n| --- | --- | --- | --- |"
-    : "| Flag | Title | What it does | Signed out |\n| --- | --- | --- | --- |";
+    : "| Flag | Title | What it does |\n| --- | --- | --- |";
   const rows = names.map((name) => {
     const flag = catalog.flags[name];
     const { title, description } = describe(flag);
-    const last = removed ? flag.removed : flag.default ? "On" : "Off";
-    return `| <a id="${name}"></a>\`${name}\` | ${title} | ${description} | ${last} |`;
+    const row = `| <a id="${name}"></a>\`${name}\` | ${title} | ${description} |`;
+    return removed ? `${row} ${flag.removed} |` : row;
   });
   return `${head}\n${rows.join("\n")}`;
 }
@@ -38,10 +38,9 @@ async function renderAreas(catalog) {
     const names = active.filter((name) => areaOf(catalog.flags[name]) === area.id);
     const file = `${area.id}.md`;
     index.push({ area, count: names.length, file });
-    const on = names.filter((name) => catalog.flags[name].default).length;
     await fs.writeFile(
       path.join(DIR, file),
-      `# ${area.name}\n\n${names.length} flags, ${on} of them on for everyone signed out. *Signed out* is the value Figma gives everyone who isn't signed in; signed in, an account may get another.\n\n${table(names, catalog)}\n`,
+      `# ${area.name}\n\n${names.length} flags.\n\n${table(names, catalog)}\n`,
     );
   }
   await fs.writeFile(
@@ -55,8 +54,6 @@ const CHANGE_NAMES = {
   added: "Added",
   removed: "Removed",
   returned: "Back",
-  on: "Turned on for everyone signed out",
-  off: "Turned off for everyone signed out",
 };
 
 async function renderChangelog(catalog) {

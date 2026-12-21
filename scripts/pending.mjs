@@ -23,7 +23,7 @@ if (!waiting.length) {
     "",
     "Add `ANTHROPIC_API_KEY` to this repository's Actions secrets to describe them from Figma's code on the next run, or write them into `flags.json` by hand with `\"source\": \"human\"`, which keeps them from being rewritten.",
     "",
-    ...shown.map((name) => `- \`${name}\`${catalog.flags[name].default ? " (on signed out)" : ""}`),
+    ...shown.map((name) => `- \`${name}\``),
     ...(waiting.length > shown.length ? ["", `And ${waiting.length - shown.length} more.`] : []),
   ].join("\n");
   if (open) gh("issue", "edit", String(open.number), "--body", body);

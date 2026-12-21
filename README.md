@@ -34,8 +34,8 @@ Not affiliated with Figma. Descriptions are written from Figma's public client c
 
 Every four hours a [GitHub Actions workflow](.github/workflows/sync.yml):
 
-1. Reads the flags in figma.com's sign-in page. Signed out, Figma puts every flag there, with the value it gives everyone who isn't signed in (`INITIAL_OPTIONS.labmate_data.statsig`).
-2. Records flags that were added, removed or came back, and flags turned on or off for everyone signed out, in [`changes.json`](changes.json) and [CHANGELOG.md](CHANGELOG.md).
+1. Reads the flags in figma.com's sign-in page. Signed out, Figma puts every flag there (`INITIAL_OPTIONS.labmate_data.statsig`). Their values aren't kept, as whether a flag is on depends on the account.
+2. Records flags that were added, removed or came back in [`changes.json`](changes.json) and [CHANGELOG.md](CHANGELOG.md).
 3. For flags with no description, downloads Figma's editor (its JavaScript, its WebAssembly and its English strings) from a file anyone can view, and finds each flag in it. The code around each place a flag is read, with the text of the interface strings it shows, goes to Claude, which writes the title, description and area.
 4. Writes the pages under [`flags/`](flags) and commits.
 
@@ -63,7 +63,6 @@ https://raw.githubusercontent.com/trelakor/figma-flags/main/flags.json
       "confidence": "medium",       // high: the code shows it; medium: it points to it; low: only the name
       "basis": "code",              // code: found in Figma's client; name: not found, so from the name
       "source": "ai",               // ai, or human for one written by hand
-      "default": false,             // on for everyone signed out
       "added": "2026-12-21",        // first seen
       "removed": "2027-01-04"       // only once Figma stops sending it
     }

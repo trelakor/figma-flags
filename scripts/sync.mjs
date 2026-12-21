@@ -1,18 +1,17 @@
 // Reads the flags Figma sends now and records what changed in flags.json
-// and changes.json: flags added, removed or back, and flags turned on or
-// off for everyone signed out
+// and changes.json: flags added, removed or back
 //
 //   node scripts/sync.mjs [--from file.json]
 //
-// `--from` reads `{ name: on }` from a file instead of figma.com, for tests
+// `--from` reads `{ name: value }` from a file instead of figma.com, for tests
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import { ROOT, load, save, today, undescribed } from "./lib/catalog.mjs";
 import { readPage } from "./lib/figma.mjs";
 
-// Signed out, the sign-in page has every flag, with the values Figma
-// gives everyone there
+// Signed out, the sign-in page has every flag. Its values aren't kept, as
+// they're only what Figma gives that page, and an account can get others
 const PAGE = "/login";
 const CHANGES = path.join(ROOT, "changes.json");
 
@@ -42,20 +41,16 @@ export async function sync({ from } = {}) {
   const first = Object.keys(catalog.flags).length === 0;
   const events = [];
 
-  for (const [name, on] of Object.entries(flags)) {
+  for (const name of Object.keys(flags)) {
     const flag = catalog.flags[name];
     if (!flag) {
-      catalog.flags[name] = { title: null, description: null, area: null, default: on, added: date };
+      catalog.flags[name] = { title: null, description: null, area: null, added: date };
       if (!first) events.push({ date, name, change: "added" });
       continue;
     }
     if (flag.removed) {
       delete flag.removed;
       events.push({ date, name, change: "returned" });
-    }
-    if (flag.default !== on) {
-      flag.default = on;
-      events.push({ date, name, change: on ? "on" : "off" });
     }
   }
   for (const [name, flag] of Object.entries(catalog.flags)) {
@@ -80,7 +75,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const { events, undescribed: waiting } = await sync({ from: fromIndex > 0 ? process.argv[fromIndex + 1] : undefined });
   const counts = {};
   for (const event of events) counts[event.change] = (counts[event.change] ?? 0) + 1;
-  const words = { start: "start tracking", added: "added", removed: "removed", returned: "back", on: "turned on", off: "turned off" };
+  const words = { start: "start tracking", added: "added", removed: "removed", returned: "back" };
   const summary = Object.entries(counts)
     .map(([change, count]) => (change === "start" ? words.start : `${count} ${words[change]}`))
     .join(", ");
