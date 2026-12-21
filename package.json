@@ -1,0 +1,16 @@
+{
+  "name": "figma-flags",
+  "private": true,
+  "type": "module",
+  "description": "Every feature flag Figma sends, with what it does",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "describe": "node scripts/describe.mjs",
+    "render": "node scripts/render.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  }
+}

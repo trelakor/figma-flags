@@ -1,0 +1,97 @@
+# Figma flags
+
+Every feature flag Figma sends, with a title and a description of what it does, kept up to date on its own.
+
+Figma turns its features on and off per account with feature flags, many of them experiments it tries on some people first. It names them for its engineers, like `ui3p_collab_tool_shortcuts_in_fd`, and publishes nothing about them. This repository lists each one the way Chrome's `chrome://flags` page does: a title, what turning it on does, and the part of Figma it belongs to. [Ligma](https://github.com/trelakor/ligma) shows these in its Figma Flags settings.
+
+<!-- counts -->
+2082 flags Figma sends now, 2082 of them described, and 0 it has stopped sending ([removed](flags/removed.md)). Last change 2026-12-21.
+
+| Area | Flags |
+| --- | --- |
+| [Canvas & editing](flags/canvas.md) | 160 |
+| [Design systems](flags/ds.md) | 107 |
+| [Prototyping & motion](flags/proto.md) | 86 |
+| [Dev Mode](flags/dev.md) | 25 |
+| [AI](flags/ai.md) | 267 |
+| [Figma Make](flags/make.md) | 265 |
+| [FigJam](flags/figjam.md) | 48 |
+| [Slides](flags/slides.md) | 36 |
+| [Sites](flags/sites.md) | 27 |
+| [Buzz](flags/buzz.md) | 8 |
+| [Files & sharing](flags/files.md) | 73 |
+| [Community & plugins](flags/community.md) | 63 |
+| [Interface & onboarding](flags/ui.md) | 69 |
+| [Plans & admin](flags/billing.md) | 145 |
+| [Desktop & mobile](flags/apps.md) | 51 |
+| [Performance & internals](flags/internal.md) | 615 |
+| [Other](flags/other.md) | 37 |
+<!-- /counts -->
+
+Not affiliated with Figma. Descriptions are written from Figma's public client code and can be wrong, as flags can do more than the code that's sent to the browser shows.
+
+## How it works
+
+Every four hours a [GitHub Actions workflow](.github/workflows/sync.yml):
+
+1. Reads the flags in figma.com's sign-in page. Signed out, Figma puts every flag there, with the value it gives everyone who isn't signed in (`INITIAL_OPTIONS.labmate_data.statsig`).
+2. Records flags that were added, removed or came back, and flags turned on or off for everyone signed out, in [`changes.json`](changes.json) and [CHANGELOG.md](CHANGELOG.md).
+3. For flags with no description, downloads Figma's editor (its JavaScript, its WebAssembly and its English strings) from a file anyone can view, and finds each flag in it. The code around each place a flag is read, with the text of the interface strings it shows, goes to Claude, which writes the title, description and area.
+4. Writes the pages under [`flags/`](flags) and commits.
+
+About half of the flags appear in Figma's client code. The rest are read on Figma's servers or in its other apps, so they're described from their names only and marked as guessed.
+
+## Using the data
+
+[`flags.json`](flags.json) is the whole catalog, at a stable address:
+
+```
+https://raw.githubusercontent.com/trelakor/figma-flags/main/flags.json
+```
+
+```jsonc
+{
+  "updated": "2026-12-21",          // the last day anything changed
+  "release": "ce9f2f9…",            // Figma's release then
+  "counts": { "active": 2082, "removed": 0, "described": 2082 },
+  "areas": [{ "id": "canvas", "name": "Canvas & editing" }, …],
+  "flags": {
+    "ui3p_collab_tool_shortcuts_in_fd": {
+      "title": "Collab tool shortcuts in Figma Design",
+      "description": "Adds keyboard shortcuts for the collaboration tools in the Figma Design toolbar. Takes effect after a page refresh.",
+      "area": "canvas",             // one of `areas`
+      "confidence": "medium",       // high: the code shows it; medium: it points to it; low: only the name
+      "basis": "code",              // code: found in Figma's client; name: not found, so from the name
+      "source": "ai",               // ai, or human for one written by hand
+      "default": false,             // on for everyone signed out
+      "added": "2026-12-21",        // first seen
+      "removed": "2027-01-04"       // only once Figma stops sending it
+    }
+  }
+}
+```
+
+A flag not described yet has `null` for its title, description and area.
+
+## Correcting a flag
+
+Edit its entry in `flags.json`, set `"source": "human"`, and open a pull request. Flags written by hand are never rewritten. The pages are written again on the next run, or with `node scripts/render.mjs`.
+
+## Running it
+
+Node 22 or later:
+
+```sh
+npm ci
+node scripts/sync.mjs          # read Figma's flags and record changes
+node scripts/describe.mjs      # describe flags with none (needs ANTHROPIC_API_KEY)
+node scripts/render.mjs        # write the pages
+```
+
+`describe.mjs` also takes `--names a,b` or `--all` to describe flags again, `--limit` to cap a run (300 by default), and `--export dir` and `--import dir` to describe batches some other way, with the same instructions Claude gets.
+
+The workflow needs an `ANTHROPIC_API_KEY` secret to describe flags. Without one it still tracks them, and keeps an issue listing the flags waiting for a description. Figma's editor is loaded from a public example file; to use another, set a `FIGMA_PUBLIC_FILE` variable to its path, like `/design/<key>/<name>`, for a file shared as "anyone with the link can view". A run of the workflow with `describe` set to flag names, or `all`, describes them again.
+
+## License
+
+MIT. Figma is a trademark of Figma, Inc.

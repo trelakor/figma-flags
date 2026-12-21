@@ -1,0 +1,82 @@
+name: Sync flags
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      describe:
+        description: Flags to describe again, comma separated, or "all"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FIGMA_PUBLIC_FILE: ${{ vars.FIGMA_PUBLIC_FILE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Read Figma's flags
+        id: sync
+        run: node scripts/sync.mjs
+
+      - name: Describe new flags
+        id: describe
+        if: env.ANTHROPIC_API_KEY != '' && (steps.sync.outputs.undescribed != '0' || inputs.describe != '')
+        continue-on-error: true
+        env:
+          AGAIN: ${{ inputs.describe }}
+        run: |
+          if [ "$AGAIN" = "all" ]; then
+            node scripts/describe.mjs --all --limit 5000
+          elif [ -n "$AGAIN" ]; then
+            node scripts/describe.mjs --names "$AGAIN"
+          else
+            node scripts/describe.mjs
+          fi
+
+      - name: Write the pages
+        run: node scripts/render.mjs
+
+      - name: Commit
+        env:
+          SUMMARY: ${{ steps.sync.outputs.summary }}
+        run: |
+          git add -A flags.json changes.json CHANGELOG.md README.md flags
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          described=$(git diff --cached -U0 flags.json | grep -c '^+ *"title": "' || true)
+          message="chore(flags): ${SUMMARY:-describe $described flags}"
+          if [ -n "$SUMMARY" ] && [ "$described" != "0" ]; then message="$message, $described described"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "$message"
+          git push
+
+      - name: List flags still to describe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/pending.mjs
