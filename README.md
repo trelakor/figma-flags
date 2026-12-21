@@ -9,7 +9,7 @@ Figma's experiments (A/B tests) are apart from its flags, and can turn a feature
 <!-- counts -->
 2082 flags Figma sends now, 2082 of them described, and 0 it has stopped sending ([removed](flags/removed.md)). Last change 2026-12-21.
 
-[66 experiments](flags/experiments.md), Figma's A/B tests, 0 of them described.
+[66 experiments](flags/experiments.md), Figma's A/B tests, 66 of them described.
 
 | Area | Flags |
 | --- | --- |

@@ -8,7 +8,7 @@
     "experiments": {
       "active": 66,
       "removed": 0,
-      "described": 0
+      "described": 66
     }
   },
   "areas": [
@@ -18823,545 +18823,722 @@
   },
   "experiments": {
     "GM-TierUpgrades-2026Q3-XP-AutoOpenQuickAction": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Figma agent opens automatically",
+      "description": "Opens quick actions with the Figma agent on its own when you open a new file, and also in existing files if you're on the Starter plan",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "aqua_enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Quick actions open on their own",
+          "description": "Opens quick actions automatically when you enter a file, as a way into the Figma agent"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "GM-TierUpgrades-2026Q4-XP-AgentOnboarding": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Figma agent introduction from the toolbar",
+      "description": "Shows an introduction to the Figma agent when you click its toolbar button, in place of opening the usual menu",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "GM-TierUpgrades-2026Q4-XP-McpEntrypoints": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Wording for connecting outside agents",
+      "description": "Changes how setting up outside AI tools with Figma is labeled, as “Connect external agents”, “Connect agents” or “Connect MCP”",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "variant": {
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "GM-TierUpgrades-2026Q4-XP-SuggestedNextSteps": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Suggested next steps after MCP imports",
+      "description": "Shows suggested next steps for designs imported through MCP, which you can click to send to the Figma agent",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "assets_panel_visual_search": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Visual search in the assets panel",
+      "description": "Adds a visual search button to the assets panel. In one version, the search opens already filtered to components.",
+      "area": "ds",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "variant": {
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "autosuggest_text_holdout": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Holdout from text suggestions",
+      "description": "Goes without the AI text suggestions that otherwise appear while you edit text",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "autoxp_make_file_browser_prompt_cta-5": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Figma Make prompt box heading",
+      "description": "Changes the heading of the Figma Make prompt box in the file browser to “Describe the first thing you want to build”",
+      "area": "make",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "variant": {
           "type": "number"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "autoxp_uub_file_browser_upgrade_cta-2": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Upgrade button wording in file browser",
+      "description": "Changes the upgrade button in the file browser sidebar from “Upgrade” to “Upgrade your team”",
+      "area": "billing",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "variant": {
           "type": "number"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "cmty_category_page_modular_content": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Extra content on Community category pages",
+      "description": "Adds more content to Community category pages, such as an extra introduction section and frequently asked questions",
+      "area": "community",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "cmty_riffs_feed_comment_count": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Refreshed comment counts on Riffs",
+      "description": "Updates the comment counts on posts in the Community Riffs feed while you browse it",
+      "area": "community",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "community_shelf_on_file_browser_search_result_page": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Community results in file browser search",
+      "description": "Shows Community matches on the file browser's search results page, either as a shelf of resources or as a banner with the number found",
+      "area": "community",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "shelf_type": {
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "edu_domain_nux": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Role question for school email sign-ups",
+      "description": "Asks new users with a school email “What is your current role?” during onboarding, with student and educator listed first",
+      "area": "ui",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "edu_expiry_revamp": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "New handling of expired Education teams",
+      "description": "Shows an expired Education team as locked in the file browser, in place of the popup about losing Education access",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "edu_plan_selection_cross_grade": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Education-aware plan selection",
+      "description": "Changes the plan selection shown on upgrade for some Starter users whose job is in education, to take Education into account",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_aa_test_file_browser_view": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "A/A check in the file browser",
+      "description": "Gives both groups the same file browser, to check that experiments measure right",
+      "area": "internal",
+      "confidence": "high",
+      "basis": "code",
       "parts": {},
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_aa_test_fullscreen_view": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "A/A check in the editor",
+      "description": "Gives both groups the same editor, to check that experiments measure right",
+      "area": "internal",
+      "confidence": "high",
+      "basis": "code",
       "parts": {},
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_aa_test_org_drafts": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "A/A check in organization drafts",
+      "description": "Gives both groups the same drafts page in organizations, to check that experiments measure right",
+      "area": "internal",
+      "confidence": "high",
+      "basis": "code",
       "parts": {},
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_aa_test_teamid_fullscreen_menu": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "A/A check in the editor main menu",
+      "description": "Gives both groups the same main menu in team design files, to check that experiments measure right",
+      "area": "internal",
+      "confidence": "high",
+      "basis": "code",
       "parts": {},
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_admin_ai_credit_widget_redesign": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Redesigned AI credit widget for admins",
+      "description": "Shows admins a redesigned AI credit usage widget in the admin dashboard",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_agent_library_review": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Agent library check in chat",
+      "description": "Has the Figma agent ask you to review which libraries it uses when you send a request, in place of the library suggestion banner",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_ai_addon_requests_in_platform": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "AI credit purchase requests in Figma",
+      "description": "Lets people ask their admins from within Figma to buy more AI credits, and lists those requests for admins",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_ai_addon_requests_low_credits": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Credit requests when running low",
+      "description": "Lets people request more AI credits from their admins when credits are running low",
+      "area": "billing",
+      "confidence": "low",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_annotations_refresh_view_permissions": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Annotation access for viewers",
+      "description": "Changes annotation access for people who can view a file on a paid plan but don't have a Dev Mode seat",
+      "area": "dev",
+      "confidence": "low",
+      "basis": "code",
       "parts": {},
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_asset_search_refactor": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Rebuilt asset search",
+      "description": "Runs asset searches, such as in the assets panel, through rewritten search code",
+      "area": "internal",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "use_refactor": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Rewritten asset search code",
+          "description": "Uses the new code to search for components and other assets"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_cmty_category_navigation_links_logged_in": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Category links on Community pages",
+      "description": "Adds a section of links to categories on the Community home and category pages",
+      "area": "community",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enable_category_links": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Community category links section",
+          "description": "Shows links to other categories near the bottom of Community home and category pages"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_cmty_search_experience": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Community search without live updates",
+      "description": "Stops Community search results from updating as you type on the results page, and shows the search dropdown there instead",
+      "area": "community",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "disable_live_updates": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "No live search result updates",
+          "description": "Keeps search results from changing as you type on the results page, and shows the search dropdown there instead"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_combined_admin_dashboard": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Combined admin dashboard",
+      "description": "Shows admins a combined dashboard that brings billing information and an overview of member requests together",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_dashboard_visual_stacking": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Visual stacking on admin dashboard",
+      "description": "Changes the visual layout of the requests overview on the admin dashboard to a stacked style",
+      "area": "billing",
+      "confidence": "low",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_drafts_page_limit_v1": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Page limit in draft files",
+      "description": "Limits pages in Figma Design drafts for some new users outside organizations, and shows an upgrade prompt when they try to add more",
+      "area": "billing",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "apply_drafts_page_limit": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Draft page limit",
+          "description": "Applies the page limit to eligible draft files and offers an upgrade to the Professional plan when it's reached"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_fb_plan_scoped_ia": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Plan-scoped file browser",
+      "description": "Organizes the file browser around one plan at a time, with a changed account menu and a default plan filter on shared files",
+      "area": "files",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "is_plan_scoped": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "File browser organized by plan",
+          "description": "Switches the account menu and shared file filters to a layout centered on the current plan"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_mcp_codex_upsells": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Open in Codex suggestion",
+      "description": "Shows a suggestion in Figma Design to open the current file or selection in OpenAI's Codex",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "show_upsell": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Codex suggestion in design files",
+          "description": "Shows the suggestion to continue with the current file or selection in Codex"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_mcp_unified_login": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Unified sign-up for MCP connections",
+      "description": "Shows a unified sign-up screen instead of sign-in to people connecting an AI tool to Figma through MCP, either plain or with added visuals",
+      "area": "ui",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {},
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_mobile_web_public_file_signup_optimization": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Mobile web sign-up on public files",
+      "description": "Changes the sign-up prompt for logged-out visitors viewing public files on a phone browser, using either a bottom drawer or a one-tap version",
+      "area": "ui",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "variant": {
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_one_agent_ergonomics": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Agent ergonomics changes",
+      "description": "Changes how Figma's AI agent works in the editor to make it easier to use",
+      "area": "ai",
+      "confidence": "low",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": null
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_prototyping_reorder_actions": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Reordered prototype actions",
+      "description": "Moves Set variable, Set variable mode and Conditional higher up in the list of prototype actions",
+      "area": "proto",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "new_ordering": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Variable and conditional actions listed earlier",
+          "description": "Places the variable and conditional actions above several other actions in the prototype action menu"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_scim_group": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "SCIM groups for user assignment",
+      "description": "Lets admins use SCIM groups to assign users to billing groups or workspaces and manage their licenses",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_signup_optimization_deferred_password": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Password asked later at sign-up",
+      "description": "Starts the sign-up form with the email step and asks for a password afterward",
+      "area": "ui",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_skills_growth": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Skill suggestions in agent chat",
+      "description": "Adds a group of skills to the suggestions shown in the AI agent's empty chat",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_specs_auto_open_agent": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Agent opens when placing a spec",
+      "description": "Opens the AI agent automatically, with the new spec as context, when you place a spec on the canvas while the agent is closed",
+      "area": "ai",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_specs_long_agent_nudge": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Spec card for long agent replies",
+      "description": "Shows a spec card with long replies from the AI agent in Figma Design",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_specs_long_paste_nudge": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Spec suggestion for long pasted text",
+      "description": "Suggests making a spec when you paste a long piece of text onto the canvas",
+      "area": "canvas",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {},
+      "source": "ai",
       "added": "2026-12-21"
     },
     "exp_text_tools_replacement_in_agent": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "AI text tools through the agent",
+      "description": "Runs AI text actions, such as replacing duplicated content with varied content, through the AI agent instead of the separate tools",
+      "area": "ai",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-2026q4-xp-linkonprocheckout": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Link in Professional plan checkout",
+      "description": "Turns on Link payment in the Professional plan checkout and can fill in your account email there",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enable_link": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Link payment at checkout",
+          "description": "Enables Link, the saved payment option from Stripe, in the Professional plan checkout"
         },
         "update_email": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Account email filled in at checkout",
+          "description": "Adds your account email to the checkout when it has none, before the payment form loads"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-2027q1-xp-aiaddoninprocheckout": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "AI credits add-on in Professional checkout",
+      "description": "Lets people pick an AI credits add-on while checking out a team's Professional plan",
+      "area": "billing",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-adoption-2026q4-xp-gen1agentsummary": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Agent file summary for newcomers",
+      "description": "Opens the AI agent with a file summary introduction for some newer users viewing a file someone else created",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-adoption-2026q4-xp-nux-prompt-box-followup": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Onboarding prompt box follow-up",
+      "description": "Changes the new user onboarding flow to follow up with a prompt box, in one of several versions",
+      "area": "ui",
+      "confidence": "low",
+      "basis": "code",
       "parts": {
         "variant": {
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-expansion-2026q4-xp-agent-connectors-suggestion": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Connector suggestions in agent chat",
+      "description": "Shows a banner in the AI agent chat suggesting tools to connect, such as GitHub or Google Drive, to people who haven't connected any",
+      "area": "ai",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-expansion-2026q4-xp-agent-design-empty-state-curation_v1": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Curated prompts in empty agent chat",
+      "description": "Shows a curated set of suggested prompts in the AI agent's empty chat in Figma Design",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-expansion-2026q4-xp-agent-prompt-box-all": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Agent prompt box in file browser",
+      "description": "Shows a prompt box for the AI agent in the file browser to a wider set of people",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-expansion-2026q4-xp-at-figma-comments": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "@Figma mentions in comments",
+      "description": "Lets people on paid plans call on Figma's AI agent by mentioning @Figma in new comments and replies in Figma Design",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-gap-2026h2-curator-holdout-plankey": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Holdout from promotional pop-ups",
+      "description": "Goes without in-app pop-ups that promote features, upgrades and events",
+      "area": "ui",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "in_holdout": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "Hide promotional pop-ups",
+          "description": "Blocks in-app pop-ups about feature adoption, upgrades and event announcements"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-tierupgrades-2026q2-xp-removemakedesignpaywall": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Make to Design without paywall",
+      "description": "Lets people on Starter teams copy designs from Figma Make to Figma Design without hitting an upgrade paywall",
+      "area": "billing",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
@@ -19370,107 +19547,137 @@
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-tierupgrades-2026q3-exp-agentstartersparkleauto": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Agent auto-open for Starter users",
+      "description": "Opens the Figma agent automatically for eligible Starter plan users in Figma Design, and hides the sparkle button on the canvas",
+      "area": "ai",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-tierupgrades-2026q3-exp-producticontooltip": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Product icons in plan comparison",
+      "description": "Shows icons for the products included with each seat, with a tooltip, in plan comparisons and upgrade screens",
+      "area": "billing",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-tierupgrades-2026q3-npt-addon": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "AI credits link in Pro welcome",
+      "description": "Adds an “Add AI credits” link to the welcome pop-up for new Professional teams, opening the AI credit purchase window",
+      "area": "billing",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-tierupgrades-2026q3-xp-agentautoprompt": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Editable suggested agent prompts",
+      "description": "Puts a suggested prompt in the agent's text box to edit, instead of sending it right away, for Starter plan users",
+      "area": "ai",
+      "confidence": "low",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-tierupgrades-2026q4-paidupselladvancedprototyping": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Advanced prototyping promo in Prototype tab",
+      "description": "Shows one of two versions of an advanced prototyping promotion at the top of the prototyping panel, to editors who have the Figma agent",
+      "area": "proto",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-tierupgrades-2026q4-xp-removestarterdailyailimit": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "No daily AI limit on Starter",
+      "description": "Shows Starter plan AI credits as a monthly amount with no daily allowance, such as in the plan comparison shown before downgrading",
+      "area": "billing",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "gm-tierupgrades-2026q4-xp-starterenableadvancedprototyping": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Advanced prototyping on Starter",
+      "description": "Lets people on the Starter plan use advanced prototyping, such as variable actions and multiple actions on one interaction",
+      "area": "proto",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "loaf_holdout_aa_exp": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "A/A holdout check on file open",
+      "description": "Gives both groups the same thing, recorded when a file is opened, to check that experiments measure right",
+      "area": "internal",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {},
+      "source": "ai",
       "added": "2026-12-21"
     },
     "mcp_app_limited_dev_mode_experiment": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Limited Dev Mode in MCP app",
+      "description": "Shows a limited version of Dev Mode, with its own side panel content, when a file is viewed inside Figma's MCP app",
+      "area": "dev",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "mirror_debounce_exp": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Debounced mirroring to mobile app",
+      "description": "Spaces out the updates sent when mirroring a frame to the Figma mobile app, instead of sending each one immediately",
+      "area": "apps",
+      "confidence": "high",
+      "basis": "code",
       "parts": {
         "debounce_ms": {
           "type": "number"
@@ -19479,12 +19686,15 @@
           "type": "number"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "seat_cost_transparency_org": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Seat costs for Organization admins",
+      "description": "Shows Organization plan admins more about seat costs and availability when managing or approving seats, in one of three versions",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
@@ -19493,39 +19703,49 @@
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "seat_cost_transparency_team": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Seat costs for Professional admins",
+      "description": "Shows Professional team admins more about seat costs and availability when managing or approving seats, in one of three versions",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "variant": {
           "type": "string"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "usage_insights_addon_flyout": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "AI credit requests flyout",
+      "description": "Shows admins pending requests for more AI credits in a flyout in the admin dashboard",
+      "area": "billing",
+      "confidence": "medium",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     },
     "usage_insights_ai_credits_table_flyout": {
-      "title": null,
-      "description": null,
-      "area": null,
+      "title": "Details flyout in AI credits table",
+      "description": "Adds a flyout with more detail to the AI credit usage table for admins on eligible plans",
+      "area": "billing",
+      "confidence": "low",
+      "basis": "code",
       "parts": {
         "enabled": {
           "type": "boolean"
         }
       },
+      "source": "ai",
       "added": "2026-12-21"
     }
   }
