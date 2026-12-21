@@ -30,4 +30,4 @@
 | <a id="sts_k12_google_org_enabled"></a>`sts_k12_google_org_enabled` | Figma Sites for K-12 Google organizations | Allows Figma Sites in K-12 school organizations that use Google *(likely: Figma's code points to this without fully showing it)* |
 | <a id="sts_pub_enabled"></a>`sts_pub_enabled` | Community publishing for Sites | Lets Figma Sites files be published to Figma Community *(likely: Figma's code points to this without fully showing it)* |
 | <a id="sts_runtime_debug_tools"></a>`sts_runtime_debug_tools` | Sites runtime debug tools | Adds a debug tools button to the Figma Sites preview and console helpers for checking how breakpoint frames render |
-| <a id="wp_preview_refactor"></a>`wp_preview_refactor` | Reworked web publishing preview | Likely uses a reworked preview for published websites *(guessed from its name: it's read outside Figma's web app, by its servers or other apps)* |
+| <a id="wp_preview_refactor"></a>`wp_preview_refactor` | Reworked web publishing preview | Uses a reworked preview for published websites *(guessed from its name: it's read outside Figma's web app, by its servers or other apps)* |

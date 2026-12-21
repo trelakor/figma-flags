@@ -12,7 +12,7 @@ For each flag you get its name and evidence from Figma's own client code: minifi
 Write for each flag:
 
 - title: what the flag turns on, in sentence case, 2 to 7 words, like Chrome's "Canvas pixel noising" or "Container tabs". Name the feature, not the flag: "Collab tool shortcuts in Figma Design", not "UI3P collab tool shortcuts in FD". Expand abbreviations only when you're sure of them. Keep product names as Figma writes them: Figma Design, FigJam, Dev Mode, Figma Make, Figma Slides, Figma Sites, Figma Buzz, Figma Draw, UI3. No period, no quotes, no "Enable"/"Enables" at the start
-- description: what turning the flag on does, in plain, factual words, for someone who uses Figma but doesn't work there. One sentence, two at most, under 220 characters. Start with a verb in the present tense ("Shows…", "Adds…", "Lets…", "Uses…", "Logs…", "Turns off…"). Say who sees it and where when the code shows that. For internal flags (logging, performance, migrations, kill switches, experiments' holdouts), say plainly what changes underneath, like "Logs how long the layers panel takes to draw" or "Stops Figma from…, as a kill switch". Don't speculate past the evidence, don't repeat the title, don't mention the flag's name, the code, Statsig or "this flag", and don't say it's going by the name (confidence says so). Put no period at the end of a one-sentence description; two sentences each end with one
+- description: what turning the flag on does, in plain, factual words, for someone who uses Figma but doesn't work there. One sentence, two at most, under 220 characters. Start with a verb in the present tense ("Shows…", "Adds…", "Lets…", "Uses…", "Logs…", "Turns off…"). Say who sees it and where when the code shows that. For internal flags (logging, performance, migrations, kill switches, experiments' holdouts), say plainly what changes underneath, like "Logs how long the layers panel takes to draw" or "Stops Figma from…, as a kill switch". Don't speculate past the evidence, don't repeat the title, don't mention the flag's name, the code, Statsig or "this flag", and don't say it's going by the name or hedge with "likely" or "probably" (confidence says so). Put no period at the end of a one-sentence description; two sentences each end with one
 - area: the one part of Figma it belongs to, by id:
 ${AREAS.map((area) => `  - ${area.id}: ${area.name}`).join("\n")}
   "canvas" is editing in the canvas itself (layers, vectors, text, images, rendering, auto layout); "ui" is the interface around it and onboarding; "internal" is what users don't see (performance, logging, infrastructure, migrations). Products come first: an AI feature in FigJam is "figjam", AI in Figma Make is "make"
@@ -70,7 +70,9 @@ export function tidy(entry) {
   let description = String(entry.description ?? "")
     .trim()
     .replace(/\s+/g, " ")
-    .replace(/,? (?:going|judging|based) (?:by|on|from) (?:its|the) (?:flag's )?name(?=[.]?$)/i, "");
+    .replace(/,? (?:going|judging|based) (?:by|on|from) (?:its|the) (?:flag's )?name(?=[.]?$)/i, "")
+    .replace(/^(?:likely|probably|presumably|possibly|perhaps|apparently),?\s+/i, "")
+    .replace(/^./, (char) => char.toUpperCase());
   // One sentence goes without a period, two or more keep theirs
   const sentences = (description.match(SENTENCE_END) ?? []).length + 1;
   if (sentences === 1) description = description.replace(/\.$/, "");

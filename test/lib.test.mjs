@@ -24,5 +24,6 @@ test("tidies a description to the house style", () => {
   });
   assert.equal(tidy({ ...base, title: "Pen", description: "Adds a pen. Shows it first" }).description, "Adds a pen. Shows it first.");
   assert.equal(tidy({ ...base, title: "Pen", description: "Adds a pen, going by the name" }).description, "Adds a pen");
+  assert.equal(tidy({ ...base, title: "Pen", description: "Likely adds a pen" }).description, "Adds a pen");
   assert.ok(tidy({ ...base, title: "Pen", description: "x", area: "nope" }).error);
 });

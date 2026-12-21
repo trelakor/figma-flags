@@ -17197,7 +17197,7 @@
     },
     "tanstack_router_org_admin_extensions": {
       "title": "New router for org admin extensions",
-      "description": "Likely moves the organization admin extensions pages onto Figma's newer TanStack-based page router",
+      "description": "Moves the organization admin extensions pages onto Figma's newer TanStack-based page router",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17224,7 +17224,7 @@
     },
     "tanstack_router_recents_and_sharing": {
       "title": "New router for recents and sharing",
-      "description": "Likely moves the Recents and shared files pages onto Figma's newer TanStack-based page router",
+      "description": "Moves the Recents and shared files pages onto Figma's newer TanStack-based page router",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17269,7 +17269,7 @@
     },
     "template_omit_file_key_when_library_key": {
       "title": "Leave file key out of library templates",
-      "description": "Likely leaves out a template's file key when it already has a library key",
+      "description": "Leaves out a template's file key when it already has a library key",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17323,7 +17323,7 @@
     },
     "text_persist_style_on_empty_nodes": {
       "title": "Keep text style on empty text layers",
-      "description": "Likely keeps a text layer's style when all its text is deleted, so new typing uses the same style",
+      "description": "Keeps a text layer's style when all its text is deleted, so new typing uses the same style",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17332,7 +17332,7 @@
     },
     "theme_aware_menus": {
       "title": "Theme-aware menus",
-      "description": "Likely makes menus follow the light or dark theme",
+      "description": "Makes menus follow the light or dark theme",
       "area": "ui",
       "confidence": "low",
       "basis": "name",
@@ -17377,7 +17377,7 @@
     },
     "tl_flexbox": {
       "title": "Flexbox-based auto layout",
-      "description": "Likely uses a newer, flexbox-like layout model for auto layout",
+      "description": "Uses a newer, flexbox-like layout model for auto layout",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17386,7 +17386,7 @@
     },
     "tl_flexbox_apply_by_default": {
       "title": "Newer auto layout by default",
-      "description": "Likely applies the newer, flexbox-like auto layout model to frames by default",
+      "description": "Applies the newer, flexbox-like auto layout model to frames by default",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17404,7 +17404,7 @@
     },
     "tl_formulas": {
       "title": "Formulas",
-      "description": "Likely adds formulas for computing values in Figma",
+      "description": "Adds formulas for computing values in Figma",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17422,7 +17422,7 @@
     },
     "tools_left_rail": {
       "title": "Tools in the left rail",
-      "description": "Likely shows tools in the left rail of the editor, checked alongside Figma's in-progress genie features",
+      "description": "Shows tools in the left rail of the editor, checked alongside Figma's in-progress genie features",
       "area": "ui",
       "confidence": "low",
       "basis": "code",
@@ -17440,7 +17440,7 @@
     },
     "tou_pv2_deny_edits_for_restricted_drafts_folder": {
       "title": "Block edits in restricted drafts",
-      "description": "Likely stops edits to files in a drafts folder that has been restricted under Figma's terms of use",
+      "description": "Stops edits to files in a drafts folder that has been restricted under Figma's terms of use",
       "area": "files",
       "confidence": "low",
       "basis": "name",
@@ -17458,7 +17458,7 @@
     },
     "track_layers_panel_scrolling_frame_rate": {
       "title": "Track layers panel scrolling frame rate",
-      "description": "Likely logs the frame rate while scrolling the layers panel, to measure its performance",
+      "description": "Logs the frame rate while scrolling the layers panel, to measure its performance",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17485,7 +17485,7 @@
     },
     "transitions_unified_preview": {
       "title": "Unified prototype transition preview",
-      "description": "Likely changes how the prototype viewer previews transitions between frames, using a single preview path",
+      "description": "Changes how the prototype viewer previews transitions between frames, using a single preview path",
       "area": "proto",
       "confidence": "low",
       "basis": "code",
@@ -17512,7 +17512,7 @@
     },
     "ui3p_enable_profiling": {
       "title": "Interface component profiling",
-      "description": "Likely turns on profiling of how long interface components take to render",
+      "description": "Turns on profiling of how long interface components take to render",
       "area": "internal",
       "confidence": "low",
       "basis": "code",
@@ -17548,7 +17548,7 @@
     },
     "unified_sidebar_or_current_file_plan": {
       "title": "Unified sidebar or current file plan",
-      "description": "Likely shows the unified sidebar or uses the plan of the open file when choosing what the sidebar shows",
+      "description": "Shows the unified sidebar or uses the plan of the open file when choosing what the sidebar shows",
       "area": "ui",
       "confidence": "low",
       "basis": "name",
@@ -17566,7 +17566,7 @@
     },
     "use_pool_identity": {
       "title": "Pool identity",
-      "description": "Likely changes how Figma's servers or connections identify a shared pool of resources",
+      "description": "Changes how Figma's servers or connections identify a shared pool of resources",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17584,7 +17584,7 @@
     },
     "use_short_exposure_logging_delay": {
       "title": "Short exposure logging delay",
-      "description": "Likely shortens the delay before logging which experiments a user has been exposed to",
+      "description": "Shortens the delay before logging which experiments a user has been exposed to",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17638,7 +17638,7 @@
     },
     "use_worker_for_heic": {
       "title": "Decode HEIC images in a worker",
-      "description": "Likely decodes HEIC images in a background worker so the editor stays responsive",
+      "description": "Decodes HEIC images in a background worker so the editor stays responsive",
       "area": "internal",
       "confidence": "low",
       "basis": "engine",
@@ -17665,7 +17665,7 @@
     },
     "user_groups_share_suggestions": {
       "title": "User groups in share suggestions",
-      "description": "Likely suggests user groups when sharing files and other resources",
+      "description": "Suggests user groups when sharing files and other resources",
       "area": "files",
       "confidence": "low",
       "basis": "name",
@@ -17710,7 +17710,7 @@
     },
     "uxp_aqua_peekaboo": {
       "title": "Aqua peekaboo",
-      "description": "Likely an internal interface experiment for showing a panel that peeks in from the edge of the editor",
+      "description": "Tries out a panel that peeks in from the edge of the editor, as an internal interface experiment",
       "area": "ui",
       "confidence": "low",
       "basis": "name",
@@ -17719,7 +17719,7 @@
     },
     "uxp_aqua_rich_composer": {
       "title": "Aqua rich composer",
-      "description": "Likely adds a rich text composer to an internal interface experiment, such as an AI chat input",
+      "description": "Adds a rich text composer to an internal interface experiment, such as an AI chat input",
       "area": "ui",
       "confidence": "low",
       "basis": "name",
@@ -17791,7 +17791,7 @@
     },
     "variable_alias_reuse_selected_mode": {
       "title": "Reuse selected mode for variable aliases",
-      "description": "Likely reuses the selected mode when resolving variables that point to other variables, to speed this up",
+      "description": "Reuses the selected mode when resolving variables that point to other variables, to speed this up",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17809,7 +17809,7 @@
     },
     "variable_invalidation_reuse_alias_membership": {
       "title": "Reuse alias data when updating variables",
-      "description": "Likely reuses which variables point to others when working out what to update after a variable changes",
+      "description": "Reuses which variables point to others when working out what to update after a variable changes",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17818,7 +17818,7 @@
     },
     "variable_invalidation_skip_selected_fields": {
       "title": "Skip selected fields on variable updates",
-      "description": "Likely skips some selection fields when working out what to update after a variable changes, to speed it up",
+      "description": "Skips some selection fields when working out what to update after a variable changes, to speed it up",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17827,7 +17827,7 @@
     },
     "variable_lookup_iterate_without_set_copies": {
       "title": "Faster variable lookups",
-      "description": "Likely looks up variables without copying sets of them, to speed lookups up",
+      "description": "Looks up variables without copying sets of them, to speed lookups up",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17836,7 +17836,7 @@
     },
     "variable_mode_reuse_style_membership": {
       "title": "Reuse style data for variable modes",
-      "description": "Likely reuses which styles use variables when working out variable modes, to speed it up",
+      "description": "Reuses which styles use variables when working out variable modes, to speed it up",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17845,7 +17845,7 @@
     },
     "variable_mode_skip_invalid_selection_validation": {
       "title": "Skip checks on invalid selections for modes",
-      "description": "Likely skips validating variable modes for selections that are no longer valid, to speed it up",
+      "description": "Skips validating variable modes for selections that are no longer valid, to speed it up",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17854,7 +17854,7 @@
     },
     "variable_override_scope_resolution_cache": {
       "title": "Cache variable override scopes",
-      "description": "Likely caches how the scope of variable overrides is resolved, to speed it up",
+      "description": "Caches how the scope of variable overrides is resolved, to speed it up",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17863,7 +17863,7 @@
     },
     "variant_binding_direct_child_scan": {
       "title": "Faster variant binding scan",
-      "description": "Likely scans only direct children when checking bindings in component variants, to speed it up",
+      "description": "Scans only direct children when checking bindings in component variants, to speed it up",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -17881,7 +17881,7 @@
     },
     "vec_box_tr_scooch": {
       "title": "Bounding box top-right nudge",
-      "description": "Likely nudges a control at the top-right corner of the selection box out of the way",
+      "description": "Nudges a control at the top-right corner of the selection box out of the way",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17890,7 +17890,7 @@
     },
     "vec_brush_picker_search": {
       "title": "Search in brush picker",
-      "description": "Likely adds a search field to the brush picker",
+      "description": "Adds a search field to the brush picker",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17908,7 +17908,7 @@
     },
     "vec_cartwheel_agent_entry": {
       "title": "3D transforms through the AI agent",
-      "description": "Likely lets Figma's AI agent apply 3D transforms to layers",
+      "description": "Lets Figma's AI agent apply 3D transforms to layers",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -17944,7 +17944,7 @@
     },
     "vec_cartwheel_experimental": {
       "title": "Experimental 3D transforms",
-      "description": "Likely turns on experimental parts of 3D transforms",
+      "description": "Turns on experimental parts of 3D transforms",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17962,7 +17962,7 @@
     },
     "vec_cartwheel_footprint": {
       "title": "3D transform footprint",
-      "description": "Likely changes how the space taken by layers with 3D transforms is worked out",
+      "description": "Changes how the space taken by layers with 3D transforms is worked out",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17971,7 +17971,7 @@
     },
     "vec_cartwheel_ia_v2": {
       "title": "3D transforms layout, version 2",
-      "description": "Likely uses a second version of how 3D transform controls are arranged",
+      "description": "Uses a second version of how 3D transform controls are arranged",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17980,7 +17980,7 @@
     },
     "vec_cartwheel_ia_v3": {
       "title": "3D transforms layout, version 3",
-      "description": "Likely uses a third version of how 3D transform controls are arranged",
+      "description": "Uses a third version of how 3D transform controls are arranged",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -17998,7 +17998,7 @@
     },
     "vec_cartwheel_mixed_input_scrubbing": {
       "title": "Scrub mixed 3D transform values",
-      "description": "Likely lets you drag to change 3D transform fields that show mixed values across a selection",
+      "description": "Lets you drag to change 3D transform fields that show mixed values across a selection",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18016,7 +18016,7 @@
     },
     "vec_cartwheel_plane_tile_cache": {
       "title": "Tile cache for 3D planes",
-      "description": "Likely caches rendered tiles of layers with 3D transforms to draw them faster",
+      "description": "Caches rendered tiles of layers with 3D transforms to draw them faster",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18034,7 +18034,7 @@
     },
     "vec_cartwheel_po": {
       "title": "3D transforms PO",
-      "description": "Likely turns on an unreleased part of 3D transforms",
+      "description": "Turns on an unreleased part of 3D transforms",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18043,7 +18043,7 @@
     },
     "vec_cartwheel_pov": {
       "title": "3D point of view",
-      "description": "Likely adds a point of view or camera setting for layers with 3D transforms",
+      "description": "Adds a point of view or camera setting for layers with 3D transforms",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18070,7 +18070,7 @@
     },
     "vec_cartwheel_rendering_interrupts": {
       "title": "Interruptible 3D rendering",
-      "description": "Likely lets rendering of layers with 3D transforms be interrupted to keep the editor responsive",
+      "description": "Lets rendering of layers with 3D transforms be interrupted to keep the editor responsive",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18088,7 +18088,7 @@
     },
     "vec_centered_offset_stroke": {
       "title": "Centered offset strokes",
-      "description": "Likely adds strokes that are centered on a path offset from the shape",
+      "description": "Adds strokes that are centered on a path offset from the shape",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18106,7 +18106,7 @@
     },
     "vec_element_id_rollout": {
       "title": "Element IDs for vector parts",
-      "description": "Likely gives the parts of vector layers stable IDs as part of a staged rollout",
+      "description": "Gives the parts of vector layers stable IDs as part of a staged rollout",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18115,7 +18115,7 @@
     },
     "vec_eyedropper_all_paints": {
       "title": "Eyedropper for all paints",
-      "description": "Likely lets the eyedropper pick up every kind of paint, not only solid colors",
+      "description": "Lets the eyedropper pick up every kind of paint, not only solid colors",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18124,7 +18124,7 @@
     },
     "vec_geo_bundle_plugin_api": {
       "title": "Geometry bundles in the plugin API",
-      "description": "Likely lets plugins read or set bundles of vector geometry",
+      "description": "Lets plugins read or set bundles of vector geometry",
       "area": "community",
       "confidence": "low",
       "basis": "name",
@@ -18133,7 +18133,7 @@
     },
     "vec_plugin_api_expansion": {
       "title": "More vector features in the plugin API",
-      "description": "Likely adds more vector editing features to the plugin API",
+      "description": "Adds more vector editing features to the plugin API",
       "area": "community",
       "confidence": "low",
       "basis": "name",
@@ -18151,7 +18151,7 @@
     },
     "vec_vectorize_pro_model": {
       "title": "Better model for vectorizing images",
-      "description": "Likely uses a stronger AI model when turning images into vectors",
+      "description": "Uses a stronger AI model when turning images into vectors",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -18160,7 +18160,7 @@
     },
     "vec_vn_stable_coords": {
       "title": "Stable coordinates in vector networks",
-      "description": "Likely keeps point coordinates in vector paths stable as they're edited",
+      "description": "Keeps point coordinates in vector paths stable as they're edited",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18178,7 +18178,7 @@
     },
     "vectors_calligraphy_brushes": {
       "title": "Calligraphy brushes",
-      "description": "Likely adds calligraphy-style brushes for vector strokes",
+      "description": "Adds calligraphy-style brushes for vector strokes",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18196,7 +18196,7 @@
     },
     "vem_midpoint_multi_move": {
       "title": "Move several midpoints at once",
-      "description": "Likely lets you drag several segment midpoints together in vector edit mode",
+      "description": "Lets you drag several segment midpoints together in vector edit mode",
       "area": "canvas",
       "confidence": "low",
       "basis": "name",
@@ -18223,7 +18223,7 @@
     },
     "veru_image_url_prefetch": {
       "title": "Prefetch image URLs",
-      "description": "Likely fetches image addresses ahead of time so images in files load faster",
+      "description": "Fetches image addresses ahead of time so images in files load faster",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18241,7 +18241,7 @@
     },
     "veru_wasm_rasterizer_bindings_pool": {
       "title": "Pooled rasterizer bindings",
-      "description": "Likely reuses a pool of bindings between the web app and the engine's rasterizer, to speed up rendering",
+      "description": "Reuses a pool of bindings between the web app and the engine's rasterizer, to speed up rendering",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18250,7 +18250,7 @@
     },
     "veru_wasm_rendertree": {
       "title": "Render tree in the engine",
-      "description": "Likely builds the render tree inside the editor engine's WebAssembly",
+      "description": "Builds the render tree inside the editor engine's WebAssembly",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18259,7 +18259,7 @@
     },
     "video_frame_callback_ownership": {
       "title": "Video frame callback ownership",
-      "description": "Likely changes which part of the app owns the callbacks that draw video frames",
+      "description": "Changes which part of the app owns the callbacks that draw video frames",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18286,7 +18286,7 @@
     },
     "viewer_changed_variables_observer": {
       "title": "Track changed variables in viewer",
-      "description": "Likely watches for changed variables in the prototype viewer to update only what they affect",
+      "description": "Watches for changed variables in the prototype viewer to update only what they affect",
       "area": "proto",
       "confidence": "low",
       "basis": "name",
@@ -18295,7 +18295,7 @@
     },
     "viewer_component_preprocessing": {
       "title": "Preprocess components in viewer",
-      "description": "Likely prepares components ahead of time in the prototype viewer to make it faster",
+      "description": "Prepares components ahead of time in the prototype viewer to make it faster",
       "area": "proto",
       "confidence": "low",
       "basis": "name",
@@ -18304,7 +18304,7 @@
     },
     "viewer_cpp_hittest": {
       "title": "Engine hit testing in viewer",
-      "description": "Likely uses the editor engine to work out what's under the pointer in the prototype viewer",
+      "description": "Uses the editor engine to work out what's under the pointer in the prototype viewer",
       "area": "proto",
       "confidence": "low",
       "basis": "name",
@@ -18331,7 +18331,7 @@
     },
     "viewer_editor_renderer_unification": {
       "title": "Shared renderer for viewer and editor",
-      "description": "Likely makes the prototype viewer draw with the same renderer as the editor",
+      "description": "Makes the prototype viewer draw with the same renderer as the editor",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18340,7 +18340,7 @@
     },
     "viewer_fast_stroke_shadow": {
       "title": "Faster strokes and shadows in viewer",
-      "description": "Likely draws strokes and shadows faster in the prototype viewer",
+      "description": "Draws strokes and shadows faster in the prototype viewer",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18358,7 +18358,7 @@
     },
     "viewer_hyperfi_sandbox": {
       "title": "Sandbox for high-fidelity prototypes",
-      "description": "Likely runs some high-fidelity prototype content in a sandbox in the prototype viewer",
+      "description": "Runs some high-fidelity prototype content in a sandbox in the prototype viewer",
       "area": "proto",
       "confidence": "low",
       "basis": "name",
@@ -18376,7 +18376,7 @@
     },
     "viewer_lazy_scenegraph_event_values": {
       "title": "Lazy event values in viewer",
-      "description": "Likely works out layer values for prototype events only when they're needed, to speed up the prototype viewer",
+      "description": "Works out layer values for prototype events only when they're needed, to speed up the prototype viewer",
       "area": "internal",
       "confidence": "low",
       "basis": "code",
@@ -18385,7 +18385,7 @@
     },
     "viewer_optimize_ifl_bound_variables": {
       "title": "Faster prototype loading with variables",
-      "description": "Likely speeds up how the prototype viewer loads frames ahead of time when layers use variables",
+      "description": "Speeds up how the prototype viewer loads frames ahead of time when layers use variables",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18394,7 +18394,7 @@
     },
     "viewer_optimize_ifl_dependency_event_bus": {
       "title": "Faster prototype preload dependency tracking",
-      "description": "Likely speeds up how the prototype viewer tracks what frames to load ahead of time",
+      "description": "Speeds up how the prototype viewer tracks what frames to load ahead of time",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18403,7 +18403,7 @@
     },
     "viewer_update_derived_nodes": {
       "title": "Update derived layers in viewer",
-      "description": "Likely updates layers derived from others, such as instances, in the prototype viewer",
+      "description": "Updates layers derived from others, such as instances, in the prototype viewer",
       "area": "proto",
       "confidence": "low",
       "basis": "name",
@@ -18421,7 +18421,7 @@
     },
     "voice_debug_captions_enabled": {
       "title": "Debug captions for voice calls",
-      "description": "Likely shows debugging captions during audio calls in files",
+      "description": "Shows debugging captions during audio calls in files",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18430,7 +18430,7 @@
     },
     "waf_aws_challenge_15s_timeout": {
       "title": "15-second bot check timeout",
-      "description": "Likely gives the web firewall's bot check 15 seconds before it counts as stuck",
+      "description": "Gives the web firewall's bot check 15 seconds before it counts as stuck",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18439,7 +18439,7 @@
     },
     "waf_captcha_cross_tab_clear_cortex": {
       "title": "Clear captchas across tabs",
-      "description": "Likely clears a solved web firewall captcha in all open Figma tabs",
+      "description": "Clears a solved web firewall captcha in all open Figma tabs",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18457,7 +18457,7 @@
     },
     "waf_tier_cookie_refresh": {
       "title": "Web firewall cookie refresh",
-      "description": "Likely refreshes the web firewall's cookie based on the user's tier",
+      "description": "Refreshes the web firewall's cookie based on the user's tier",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18502,7 +18502,7 @@
     },
     "weave_figma_node": {
       "title": "Figma Weave node",
-      "description": "Likely adds a Figma node type to Figma Weave",
+      "description": "Adds a Figma node type to Figma Weave",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -18547,7 +18547,7 @@
     },
     "weave_tools_monetization": {
       "title": "Paid tools in Figma Weave",
-      "description": "Likely charges for some tools in Figma Weave",
+      "description": "Charges for some tools in Figma Weave",
       "area": "billing",
       "confidence": "low",
       "basis": "name",
@@ -18556,7 +18556,7 @@
     },
     "weave_tools_org_scoped_publishing": {
       "title": "Publish Figma Weave tools to an organization",
-      "description": "Likely lets Figma Weave tools be published only within an organization",
+      "description": "Lets Figma Weave tools be published only within an organization",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -18574,7 +18574,7 @@
     },
     "weave_tools_task_manager": {
       "title": "Task manager for Figma Weave tools",
-      "description": "Likely adds a task manager for tracking running Figma Weave tool jobs",
+      "description": "Adds a task manager for tracking running Figma Weave tool jobs",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -18583,7 +18583,7 @@
     },
     "web_auth_persistence_refactor": {
       "title": "Reworked sign-in persistence",
-      "description": "Likely changes how the web app keeps users signed in",
+      "description": "Changes how the web app keeps users signed in",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18637,7 +18637,7 @@
     },
     "webgpu_canvas_2d_readpixels": {
       "title": "Read WebGPU pixels through a 2D canvas",
-      "description": "Likely reads back pixels drawn with WebGPU by going through a 2D canvas",
+      "description": "Reads back pixels drawn with WebGPU by going through a 2D canvas",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18691,7 +18691,7 @@
     },
     "whiff_tools_rollout_flag": {
       "title": "Figma Weave tools rollout",
-      "description": "Likely turns on Figma Weave tools as part of a staged rollout",
+      "description": "Turns on Figma Weave tools as part of a staged rollout",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -18727,7 +18727,7 @@
     },
     "worker_image_publication_invalidation": {
       "title": "Image publish updates in a worker",
-      "description": "Likely handles updates to published images in a background worker",
+      "description": "Handles updates to published images in a background worker",
       "area": "internal",
       "confidence": "low",
       "basis": "name",
@@ -18736,7 +18736,7 @@
     },
     "wp_preview_refactor": {
       "title": "Reworked web publishing preview",
-      "description": "Likely uses a reworked preview for published websites",
+      "description": "Uses a reworked preview for published websites",
       "area": "sites",
       "confidence": "low",
       "basis": "name",
@@ -18772,7 +18772,7 @@
     },
     "xp_no_agent_population": {
       "title": "AI agent holdout population",
-      "description": "Likely picks which users belong to the experiment that holds back the AI agent",
+      "description": "Picks which users belong to the experiment that holds back the AI agent",
       "area": "ai",
       "confidence": "low",
       "basis": "name",
@@ -18781,7 +18781,7 @@
     },
     "xr_debounce_threshold": {
       "title": "Request debounce threshold",
-      "description": "Likely sets how long the web app waits before sending repeated network requests",
+      "description": "Sets how long the web app waits before sending repeated network requests",
       "area": "internal",
       "confidence": "low",
       "basis": "name",

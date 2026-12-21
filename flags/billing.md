@@ -148,4 +148,4 @@
 | <a id="weave_in_figma_plan"></a>`weave_in_figma_plan` | Figma Weave in Figma plans | Turns on Figma Weave for a Figma plan *(likely: Figma's code points to this without fully showing it)* |
 | <a id="weave_monetization"></a>`weave_monetization` | Figma Weave paid access | Requires an Expert seat to use Figma Weave |
 | <a id="weave_terms_of_service"></a>`weave_terms_of_service` | Figma Weave terms of service | Turns on the Figma Weave terms of service for a plan *(guessed from its name: Figma's code reads it without showing what it does)* |
-| <a id="weave_tools_monetization"></a>`weave_tools_monetization` | Paid tools in Figma Weave | Likely charges for some tools in Figma Weave *(guessed from its name: it's read outside Figma's web app, by its servers or other apps)* |
+| <a id="weave_tools_monetization"></a>`weave_tools_monetization` | Paid tools in Figma Weave | Charges for some tools in Figma Weave *(guessed from its name: it's read outside Figma's web app, by its servers or other apps)* |
