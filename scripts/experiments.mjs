@@ -19,7 +19,7 @@ export function record(catalog, found, { date, complete }) {
   if (Object.keys(found).length < Math.max(10, active / 2)) throw new Error(`Only ${Object.keys(found).length} experiments in Figma's code`);
   const events = [];
   let edited = false;
-  for (const [name, { parts }] of Object.entries(found)) {
+  for (const [name, { parts, defaults = {} }] of Object.entries(found)) {
     let experiment = known[name];
     if (!experiment) {
       experiment = known[name] = { title: null, description: null, area: null, parts: {}, added: date };
@@ -31,8 +31,10 @@ export function record(catalog, found, { date, complete }) {
     for (const [part, type] of Object.entries(parts)) {
       const now = (experiment.parts[part] ??= {});
       const next = type ?? now.type ?? null;
-      if (now.type === next) continue;
+      const fallback = defaults[part] ?? now.default;
+      if (now.type === next && now.default === fallback) continue;
       now.type = next;
+      if (fallback !== undefined) now.default = fallback;
       edited = true;
     }
     // One the code no longer reads, unless some of it is missing

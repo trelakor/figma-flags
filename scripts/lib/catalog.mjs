@@ -45,7 +45,7 @@ export async function load() {
 
 // Keys in a fixed order and flags by name, so a change is a small diff
 const FIELDS = ["title", "description", "area", "confidence", "basis", "parts", "source", "added", "removed"];
-const PART_FIELDS = ["type", "title", "description"];
+const PART_FIELDS = ["type", "default", "title", "description", "options"];
 
 const pickFields = (entry, fields) => Object.fromEntries(fields.filter((field) => entry[field] !== undefined).map((field) => [field, entry[field]]));
 const sorted = (entries, each) => Object.fromEntries(Object.keys(entries).sort().map((name) => [name, each(entries[name])]));
@@ -83,14 +83,17 @@ export async function readChanges() {
 
 export const writeChanges = (changes) => fs.writeFile(CHANGES, `${JSON.stringify(changes, null, 2)}\n`);
 
+/** Whether a part picks between versions, with text or a number, rather than being on or off */
+export const picksVersion = (part, { type }) => type === "string" || type === "number" || (type === null && part !== "enabled");
+
 /**
  * An experiment's parts that need a title and a description of their own:
- * those that are on or off, except `enabled`, which is the experiment
+ * all but an `enabled` that's on or off, which is the experiment
  */
-export const ownParts = (experiment) =>
-  Object.keys(experiment.parts).filter((part) => part !== "enabled" && [null, "boolean"].includes(experiment.parts[part].type));
+export const ownParts = (experiment) => Object.keys(experiment.parts).filter((part) => part !== "enabled" || picksVersion(part, experiment.parts[part]));
 
-const isDescribed = (experiment) => !!experiment.title && ownParts(experiment).every((part) => experiment.parts[part].title);
+const isDescribed = (experiment) =>
+  !!experiment.title && ownParts(experiment).every((part) => experiment.parts[part].title && (experiment.parts[part].options || !picksVersion(part, experiment.parts[part])));
 
 /** Experiments Figma's code reads now, by name */
 export const activeExperiments = (catalog) => Object.keys(catalog.experiments).filter((name) => !catalog.experiments[name].removed);

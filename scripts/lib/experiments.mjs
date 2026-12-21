@@ -47,11 +47,30 @@ const typeOf = (fallback) => {
   return null;
 };
 
+/** What the code takes for a part an account isn't sent, if it's written there */
+const valueOf = (fallback) => {
+  const type = typeOf(fallback);
+  if (type === "boolean") return fallback === "!0" || fallback === "true";
+  if (type === "number") return Number.isFinite(Number(fallback)) ? Number(fallback) : undefined;
+  return type === "string" ? (/^(["'`])([\w .-]*)\1$/.exec(fallback)?.[2] ?? undefined) : undefined;
+};
+
+/** The rest of the block that `code` starts in */
+function restOfBlock(code) {
+  let depth = 0;
+  for (let i = 0; i < code.length; i++) {
+    if (code[i] === "{") depth++;
+    else if (code[i] === "}" && --depth < 0) return code.slice(0, i);
+  }
+  return code;
+}
+
 /**
  * Every experiment read in `files`, `[{ file, text }]`, as
- * `{ [name]: { parts: { [part]: type }, reads, uses } }`. A
- * part is a value the experiment sets, like `enabled`, with its type where
- * the code shows it. `reads` are where it's read, as `{ file, index }`, and
+ * `{ [name]: { parts: { [part]: type }, defaults: { [part]: value }, reads,
+ * uses } }`. A part is a value the experiment sets, like `enabled`, with its
+ * type, and what it is for an account that isn't sent one, where the code
+ * shows them. `reads` are where it's read, as `{ file, index }`, and
  * `uses` where the functions that read it are used, as most only do that
  */
 export function findExperiments(files) {
@@ -62,7 +81,12 @@ export function findExperiments(files) {
   if (!readers.size) throw new Error("No module reads experiments");
   const found = {};
   const wrappers = [];
-  const add = (name) => (name && isExperimentName(name) ? (found[name] ??= { parts: {}, reads: [], uses: [] }) : null);
+  const add = (name) => (name && isExperimentName(name) ? (found[name] ??= { parts: {}, defaults: {}, reads: [], uses: [] }) : null);
+  const addPart = (experiment, part, type, fallback = "") => {
+    experiment.parts[part] ??= type;
+    const value = valueOf(fallback);
+    if (value !== undefined) experiment.defaults[part] ??= value;
+  };
   const ARGUMENT = String.raw`("[^"]+"|${NAME}(?:\.${NAME})?)`;
   const LITERAL = String.raw`(!0|!1|true|false|"[^"]*"|-?[\d.]+(?:e\d+)?)`;
   const get = String.raw`(?:\(\))?\.get\(${ARGUMENT}(?:,([^,()]+))?\)`;
@@ -81,7 +105,7 @@ export function findExperiments(files) {
       return target.startsWith('"') ? target.slice(1, -1) : constant(from.body, target);
     };
     const partsAfter = (experiment, after, bound) => {
-      let code = body.slice(after, after + REACH);
+      let code = restOfBlock(body.slice(after, after + REACH));
       // Up to where the name is another experiment's
       const again = bound ? code.search(new RegExp(String.raw`getConfig:${escape(bound)}[,}]`)) : -1;
       if (again >= 0) code = code.slice(0, again);
@@ -89,10 +113,15 @@ export function findExperiments(files) {
       if (bound) patterns.push(new RegExp(String.raw`(?<![\w$.])${escape(bound)}${get}`, "g"));
       let matches = patterns.flatMap((pattern) => [...code.matchAll(pattern)]);
       if (!matches.length) matches = [...code.slice(0, REACH_ANY).matchAll(new RegExp(String.raw`\.get\(${ARGUMENT},${LITERAL}\)`, "g"))];
+      // Kept for the rest of the module: `kept=getConfig`, then `kept().get(…)`
+      const kept = !matches.length && bound && code.match(new RegExp(String.raw`(?<![\w$.])(${NAME})=${escape(bound)}(?=[,;)])`))?.[1];
+      if (kept) matches = [...body.matchAll(new RegExp(String.raw`(?<![\w$.])${escape(kept)}\(\)\.get\(${ARGUMENT},${LITERAL}\)`, "g"))];
       for (const [, argument, fallback] of matches) {
         const part = resolve(argument, after);
-        if (part && isFlagName(part)) experiment.parts[part] ??= typeOf(fallback ?? "");
+        if (part && isFlagName(part)) addPart(experiment, part, typeOf(fallback ?? ""), fallback);
       }
+      if (matches.length) return;
+      for (const [, part] of code.slice(0, REACH_ANY).matchAll(/\.value\.([A-Za-z_]\w+)/g)) addPart(experiment, part, null);
     };
     const read = (experiment, at) => {
       experiment.reads.push({ file, index: start + at });
@@ -112,18 +141,18 @@ export function findExperiments(files) {
       }
     }
     // Read through its wrapper of Statsig's client
-    for (const match of body.matchAll(new RegExp(String.raw`\.getExperiment(Boolean|Number|String)\(${ARGUMENT},"([\w.-]+)"`, "g"))) {
+    for (const match of body.matchAll(new RegExp(String.raw`\.getExperiment(Boolean|Number|String)\(${ARGUMENT},"([\w.-]+)"(?:,([^,()]+))?`, "g"))) {
       const experiment = add(resolve(match[2], match.index));
       if (!experiment) continue;
       read(experiment, match.index);
-      experiment.parts[match[3]] ??= match[1].toLowerCase();
+      addPart(experiment, match[3], match[1].toLowerCase(), match[4]);
     }
     // Asked for by the data a view loads
     for (const match of body.matchAll(/experimentName:"([^"]+)",defaults:\{([^{}]*)\}/g)) {
       const experiment = add(match[1]);
       if (!experiment) continue;
       experiment.reads.push({ file, index: start + match.index });
-      for (const [, part, fallback] of match[2].matchAll(/([\w$]+):([^,]+)/g)) experiment.parts[part] ??= typeOf(fallback);
+      for (const [, part, fallback] of match[2].matchAll(/([\w$]+):([^,]+)/g)) addPart(experiment, part, typeOf(fallback), fallback);
     }
   }
   // Modules by those they import, with the names they give them

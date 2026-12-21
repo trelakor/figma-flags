@@ -116,8 +116,8 @@ export async function experimentContexts(names, found, editor, { log = () => {} 
   };
   const contexts = {};
   for (const name of names) {
-    const { parts = {}, reads = [], uses = [] } = found[name] ?? {};
-    const lines = Object.entries(parts).map(([part, type]) => `${part} (${type ?? "unknown type"})`);
+    const { parts = {}, defaults = {}, reads = [], uses = [] } = found[name] ?? {};
+    const lines = Object.entries(parts).map(([part, type]) => `${part} (${type ?? "unknown type"}${part in defaults ? `, ${JSON.stringify(defaults[part])} unless set` : ""})`);
     const out = [lines.length ? `Parts: ${lines.join(", ")}` : "Parts: none the code asks for"];
     const seen = [];
     for (const [label, places] of [["Read here", reads], ["Used here", uses]]) {
