@@ -8,7 +8,7 @@
     "experiments": {
       "active": 66,
       "removed": 0,
-      "described": 54
+      "described": 66
     }
   },
   "areas": [
@@ -18863,7 +18863,31 @@
       "parts": {
         "variant": {
           "type": "string",
-          "default": "control"
+          "default": "control",
+          "title": "MCP setup wording",
+          "description": "Picks the wording used for MCP setup, including the title of the setup window",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            },
+            {
+              "value": "connect",
+              "title": "Connect wording"
+            },
+            {
+              "value": "connect_agents",
+              "title": "Connect agents"
+            },
+            {
+              "value": "connect_external_agents",
+              "title": "Connect external agents"
+            },
+            {
+              "value": "connect_mcp",
+              "title": "Connect MCP"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -18893,7 +18917,19 @@
       "parts": {
         "variant": {
           "type": "string",
-          "default": "control"
+          "default": "control",
+          "title": "Assets panel visual search",
+          "description": "Shows visual search in the assets panel's library view and picks whether it starts filtered to components",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            },
+            {
+              "value": "component_filter",
+              "title": "Filtered to components"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -18923,7 +18959,19 @@
       "parts": {
         "variant": {
           "type": "number",
-          "default": 0
+          "default": 0,
+          "title": "Prompt box heading",
+          "description": "Picks the heading shown above the Figma Make prompt box in the file browser",
+          "options": [
+            {
+              "value": 0,
+              "title": "Describe what you want"
+            },
+            {
+              "value": 1,
+              "title": "Describe the first thing"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -18938,7 +18986,19 @@
       "parts": {
         "variant": {
           "type": "number",
-          "default": 0
+          "default": 0,
+          "title": "Upgrade button label",
+          "description": "Picks the label of the upgrade button in the file browser sidebar",
+          "options": [
+            {
+              "value": 0,
+              "title": "Upgrade"
+            },
+            {
+              "value": 1,
+              "title": "Upgrade your team"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -18983,7 +19043,23 @@
       "parts": {
         "shelf_type": {
           "type": "string",
-          "default": "control"
+          "default": "control",
+          "title": "Community search results style",
+          "description": "Picks how Community matches appear on the file browser's search results page",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            },
+            {
+              "value": "resource_shelf",
+              "title": "Shelf of resources"
+            },
+            {
+              "value": "banner",
+              "title": "Banner"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -19284,7 +19360,23 @@
       "basis": "code",
       "parts": {
         "variant": {
-          "type": null
+          "type": "string",
+          "title": "MCP sign-in screen",
+          "description": "Picks which screen signed-out people get when connecting an MCP client to Figma",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            },
+            {
+              "value": "unified",
+              "title": "Unified screen"
+            },
+            {
+              "value": "unified_visual",
+              "title": "Unified screen with visuals"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -19299,7 +19391,23 @@
       "parts": {
         "variant": {
           "type": "string",
-          "default": "control"
+          "default": "control",
+          "title": "Mobile sign-up prompt style",
+          "description": "Picks the sign-up prompt shown under public design, FigJam and Slides files in mobile browsers",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            },
+            {
+              "value": "bottom_drawer",
+              "title": "Bottom drawer"
+            },
+            {
+              "value": "1_tap",
+              "title": "One-tap sign-up"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -19503,7 +19611,15 @@
       "parts": {
         "variant": {
           "type": "string",
-          "default": "control"
+          "default": "control",
+          "title": "Onboarding prompt box version",
+          "description": "Picks which version of the follow-up prompt box step new users get during onboarding",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -19670,7 +19786,23 @@
       "parts": {
         "enabled": {
           "type": "string",
-          "default": "control"
+          "default": "control",
+          "title": "Prototype panel upgrade prompt",
+          "description": "Picks which advanced prototyping upgrade prompt appears in the prototype panel",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            },
+            {
+              "value": "test1",
+              "title": "First prompt version"
+            },
+            {
+              "value": "test2",
+              "title": "Second prompt version"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -19740,11 +19872,17 @@
       "parts": {
         "debounce_ms": {
           "type": "number",
-          "default": -1
+          "default": -1,
+          "title": "Mirroring update delay",
+          "description": "Sets the delay in milliseconds used to group mirroring updates, when a maximum wait is also set",
+          "options": []
         },
         "max_debounce_wait_ms": {
           "type": "number",
-          "default": -1
+          "default": -1,
+          "title": "Longest mirroring update wait",
+          "description": "Sets the longest time in milliseconds an update can be held back, when a delay is also set",
+          "options": []
         }
       },
       "source": "ai",
@@ -19759,7 +19897,27 @@
       "parts": {
         "variant": {
           "type": "string",
-          "default": "control"
+          "default": "control",
+          "title": "Organization seat cost display",
+          "description": "Picks how seat cost information is shown to admins of organizations",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            },
+            {
+              "value": "variant_1",
+              "title": "First cost version"
+            },
+            {
+              "value": "variant_2",
+              "title": "Second cost version"
+            },
+            {
+              "value": "variant_3",
+              "title": "Third cost version"
+            }
+          ]
         }
       },
       "source": "ai",
@@ -19774,7 +19932,27 @@
       "parts": {
         "variant": {
           "type": "string",
-          "default": "control"
+          "default": "control",
+          "title": "Team seat cost display",
+          "description": "Picks how seat cost information is shown to admins of team plans",
+          "options": [
+            {
+              "value": "control",
+              "title": "No change"
+            },
+            {
+              "value": "variant_1",
+              "title": "First cost version"
+            },
+            {
+              "value": "variant_2",
+              "title": "Second cost version"
+            },
+            {
+              "value": "variant_3",
+              "title": "Third cost version"
+            }
+          ]
         }
       },
       "source": "ai",
