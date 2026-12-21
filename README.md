@@ -1,11 +1,15 @@
 # Figma flags
 
-Every feature flag Figma sends, with a title and a description of what it does, kept up to date on its own.
+Every feature flag Figma sends and every experiment its editor runs, with a title and a description of what it does, kept up to date on its own.
 
 Figma turns its features on and off per account with feature flags, many of them experiments it tries on some people first. It names them for its engineers, like `ui3p_collab_tool_shortcuts_in_fd`, and publishes nothing about them. This repository lists each one the way Chrome's `chrome://flags` page does: a title, what turning it on does, and the part of Figma it belongs to. [Ligma](https://github.com/trelakor/ligma) shows these in its Figma Flags settings.
 
+Figma's experiments (A/B tests) are apart from its flags, and can turn a feature on whatever its flag says. They have [their own list](flags/experiments.md), named for what each one tries.
+
 <!-- counts -->
 2082 flags Figma sends now, 2082 of them described, and 0 it has stopped sending ([removed](flags/removed.md)). Last change 2026-12-21.
+
+[66 experiments](flags/experiments.md), Figma's A/B tests, 66 of them described.
 
 | Area | Flags |
 | --- | --- |
@@ -37,7 +41,8 @@ Every four hours a [GitHub Actions workflow](.github/workflows/sync.yml):
 1. Reads the flags in figma.com's sign-in page. Signed out, Figma puts every flag there (`INITIAL_OPTIONS.labmate_data.statsig`). Their values aren't kept, as whether a flag is on depends on the account.
 2. Records flags that were added, removed or came back in [`changes.json`](changes.json) and [CHANGELOG.md](CHANGELOG.md).
 3. Once a day, in the 20:23 UTC run, for flags with no description, downloads Figma's editor (its JavaScript, its WebAssembly and its English strings) from a file anyone can view, and finds each flag in it. The code around each place a flag is read, with the text of the interface strings it shows, goes to Claude, which writes the title, description and area.
-4. Writes the pages under [`flags/`](flags) and commits.
+4. In that run, also reads the experiments in the editor's code. Figma sends them only signed in, with their names hashed, so they're found where the code reads them by name, with the parts each one sets. New ones, and new parts, go to Claude with that code and the places it's used.
+5. Writes the pages under [`flags/`](flags) and commits.
 
 About half of the flags appear in Figma's client code. The rest are read on Figma's servers or in its other apps, so they're described from their names only. Every description that isn't certain says why: *likely* when Figma's code points to it without fully showing it, and *guessed from its name* when the code shows nothing, when only Figma's canvas engine reads it, or when it isn't in Figma's web app at all.
 
@@ -53,7 +58,7 @@ https://raw.githubusercontent.com/trelakor/figma-flags/main/flags.json
 {
   "updated": "2026-12-21",          // the last day anything changed
   "release": "ce9f2f9…",            // Figma's release then
-  "counts": { "active": 2082, "removed": 0, "described": 2082 },
+  "counts": { "active": 2082, "removed": 0, "described": 2082, "experiments": { "active": 66, "removed": 0, "described": 66 } },
   "areas": [{ "id": "canvas", "name": "Canvas & editing" }, …],
   "flags": {
     "ui3p_collab_tool_shortcuts_in_fd": {
@@ -66,15 +71,33 @@ https://raw.githubusercontent.com/trelakor/figma-flags/main/flags.json
       "added": "2026-12-21",        // first seen
       "removed": "2027-01-04"       // only once Figma stops sending it
     }
+  },
+  "experiments": {
+    "gm-2026q4-xp-linkonprocheckout": {
+      "title": "…",                 // what's being tried
+      "description": "…",           // what the accounts in it get that others don't
+      "area": "billing",
+      "confidence": "high",
+      "basis": "code",
+      "parts": {                    // the values it sets, as the code reads them
+        "enable_link": {
+          "type": "boolean",        // boolean, string, number, or null when the code doesn't show it
+          "title": "…",             // for each on/off part but `enabled`,
+          "description": "…"        // which is the experiment itself
+        }
+      },
+      "source": "ai",
+      "added": "2026-12-21"         // and `removed`, as for flags
+    }
   }
 }
 ```
 
-A flag not described yet has `null` for its title, description and area.
+A flag or experiment not described yet has `null` for its title, description and area.
 
-## Correcting a flag
+## Correcting a flag or an experiment
 
-Edit its entry in `flags.json`, set `"source": "human"`, and open a pull request. Flags written by hand are never rewritten. The pages are written again on the next run, or with `node scripts/render.mjs`.
+Edit its entry in `flags.json`, set `"source": "human"`, and open a pull request. Entries written by hand are never rewritten. The pages are written again on the next run, or with `node scripts/render.mjs`.
 
 ## Running it
 
@@ -83,7 +106,9 @@ Node 22 or later:
 ```sh
 npm ci
 node scripts/sync.mjs          # read Figma's flags and record changes
+node scripts/experiments.mjs   # read the experiments in Figma's editor and record changes
 node scripts/describe.mjs      # describe flags with none (needs ANTHROPIC_API_KEY)
+node scripts/describe.mjs --experiments   # the same for experiments
 node scripts/render.mjs        # write the pages
 ```
 

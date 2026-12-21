@@ -2,12 +2,13 @@
   "name": "figma-flags",
   "private": true,
   "type": "module",
-  "description": "Every feature flag Figma sends, with what it does",
+  "description": "Every feature flag Figma sends and every experiment its editor runs, with what it does",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "sync": "node scripts/sync.mjs",
+    "experiments": "node scripts/experiments.mjs",
     "describe": "node scripts/describe.mjs",
     "render": "node scripts/render.mjs",
     "test": "node --test"
