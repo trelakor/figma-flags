@@ -91,6 +91,20 @@ node scripts/render.mjs        # write the pages
 
 The workflow needs an `ANTHROPIC_API_KEY` secret to describe flags. Without one it still tracks them, and keeps an issue listing the flags waiting for a description. Figma's editor is loaded from a public example file; to use another, set a `FIGMA_PUBLIC_FILE` variable to its path, like `/design/<key>/<name>`, for a file shared as "anyone with the link can view". A run of the workflow with `describe` set to flag names, or `all`, describes them again.
 
+## Trying flags
+
+Where the code doesn't say enough, `scripts/probe.mjs` tries flags in Figma's editor. It opens a file once as Figma sends it, then once for each flag with that flag switched, and records what changed: the code that ran, the text on screen, requests, the console and screenshots. Changes that show up for many flags at once are left out as noise. `describe.mjs --probe .cache/probe` adds what it saw to the evidence Claude gets, with the screenshots.
+
+It runs on your own machine, not in the workflow, and needs a Chromium browser (`CHROME_PATH`):
+
+```sh
+node scripts/probe.mjs --sample 30                # signed out, viewing a public file
+node scripts/probe.mjs --sign-in                  # once: sign in to a throwaway account in a window, open a file it can edit
+node scripts/probe.mjs --signed-in --sample 30    # signed in, going through the editor
+```
+
+Signed in finds more, as most features need an account that can edit. Use a throwaway account and a file you can lose, as flags Figma hasn't released can break files or reach parts of Figma meant for its staff. The session is kept in `.cache/figma-session.json`, readable only by you. A sample of 30 flags found little either way: switching most of them changes nothing while a file is open.
+
 ## License
 
 MIT. Figma is a trademark of Figma, Inc.
