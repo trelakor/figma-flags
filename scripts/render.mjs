@@ -9,9 +9,14 @@ const DIR = path.join(ROOT, "flags");
 const cell = (text) => String(text ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
 const CONFIDENCE = { high: "", medium: " *(likely)*", low: " *(guessed from its name)*" };
 
+// A flag that isn't in Figma's web app is read only by its servers or other
+// apps, so its name was all there was to go on
+const NOT_IN_APP = " *(not in Figma's web app, so guessed from its name)*";
+
 function describe(flag) {
   if (!flag.title) return { title: "*Not described yet*", description: "" };
-  return { title: cell(flag.title), description: cell(flag.description) + (CONFIDENCE[flag.confidence] ?? "") };
+  const note = flag.basis === "name" ? NOT_IN_APP : (CONFIDENCE[flag.confidence] ?? "");
+  return { title: cell(flag.title), description: cell(flag.description) + note };
 }
 
 function table(names, catalog, { removed = false } = {}) {

@@ -39,7 +39,7 @@ Every four hours a [GitHub Actions workflow](.github/workflows/sync.yml):
 3. For flags with no description, downloads Figma's editor (its JavaScript, its WebAssembly and its English strings) from a file anyone can view, and finds each flag in it. The code around each place a flag is read, with the text of the interface strings it shows, goes to Claude, which writes the title, description and area.
 4. Writes the pages under [`flags/`](flags) and commits.
 
-About half of the flags appear in Figma's client code. The rest are read on Figma's servers or in its other apps, so they're described from their names only and marked as guessed.
+About half of the flags appear in Figma's client code. The rest are read on Figma's servers or in its other apps, so they're described from their names only and marked as not in Figma's web app.
 
 ## Using the data
 
