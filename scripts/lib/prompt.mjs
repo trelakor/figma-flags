@@ -2,7 +2,7 @@
 // evidence for each that both the API (describe.mjs) and anyone describing
 // them by hand use
 
-import { AREAS, ownParts } from "./catalog.mjs";
+import { AREAS, ownParts, picksVersion } from "./catalog.mjs";
 
 const AREA_GUIDE = `${AREAS.map((area) => `  - ${area.id}: ${area.name}`).join("\n")}
   "canvas" is editing in the canvas itself (layers, vectors, text, images, rendering, auto layout); "ui" is the interface around it and onboarding; "internal" is what users don't see (performance, logging, infrastructure, migrations). Products come first: an AI feature in FigJam is "figjam", AI in Figma Make is "make"`;
@@ -39,7 +39,7 @@ Write for each experiment:
 
 - title: what's being tried, in sentence case, 2 to 7 words, as the thing itself: "Agent prompt from comments", "Reordered prototype actions". Every entry is an experiment, so leave out "experiment", "test", "variant" and "A/B". Leave out the quarter, the team and the program in its name ("GM-TierUpgrades-2026Q3-XP"). The exceptions are tests that change nothing on purpose: an A/A test is titled for what it checks, like "A/A check in the editor", and a holdout for what it holds back, like "Holdout from text suggestions". Keep product names as Figma writes them: Figma Design, FigJam, Dev Mode, Figma Make, Figma Slides, Figma Sites, Figma Buzz, Figma Draw, UI3. No period, no quotes
 - description: what people in the test group get that others don't, in plain, factual words, for someone who uses Figma but doesn't work there. One sentence, two at most, under 220 characters. Start with a verb in the present tense ("Shows…", "Adds…", "Lets…", "Opens…", "Hides…"). Say who sees it and where when the code shows that. When it picks between versions, say what they are. For an A/A test, say that both groups get the same thing, to check that experiments measure right, and for a holdout, what the group goes without. Don't say what it hopes to find out, don't speculate past the evidence, don't repeat the title, don't mention the experiment's name, groups, the code or Statsig, and don't hedge with "likely" or "probably" (confidence says so). Put no period at the end of a one-sentence description; two sentences each end with one
-- parts: one entry for each part listed under "Describe these parts", with its exact name, and an empty list when there are none. Its title and description follow the same rules, for what that one part switches: a title that makes sense without the experiment's, and what happens with the part on
+- parts: one entry for each part listed under "Describe these parts", with its exact name, and an empty list when there are none. Its title and description follow the same rules, for what that one part switches: a title that makes sense without the experiment's, and what happens with the part on. "options" is for a part marked "versions": one entry for each value the code compares it with or falls back to, with the exact "value", numbers as text, and a "title" of 1 to 5 words, in sentence case, for what that version shows or does, like "Banner" or "No change" for the control value. List only values in the evidence, and none when the part takes any number or text, like a delay in milliseconds. For parts that are on or off, "options" is empty
 - area: the one part of Figma it belongs to, by id:
 ${AREA_GUIDE}
   Selling plans, seats and AI credits is "billing", wherever it shows
@@ -60,7 +60,7 @@ export function flagBlock(name, evidence) {
 
 /** An experiment's evidence, with the parts of it to describe */
 export function experimentBlock(name, evidence, experiment) {
-  const parts = ownParts(experiment);
+  const parts = ownParts(experiment).map((part) => (picksVersion(part, experiment.parts[part]) ? `${part} (versions)` : part));
   return [`## ${name}`, `Describe these parts: ${parts.length ? parts.join(", ") : "none"}`, evidence.context].join("\n");
 }
 
@@ -73,7 +73,7 @@ const SORTING = {
 };
 
 export const SCHEMA = object({ flags: list({ ...TEXT, ...SORTING }) });
-export const EXPERIMENT_SCHEMA = object({ experiments: list({ ...TEXT, parts: list(TEXT), ...SORTING }) });
+export const EXPERIMENT_SCHEMA = object({ experiments: list({ ...TEXT, parts: list({ ...TEXT, options: list({ value: { type: "string" }, title: { type: "string" } }) }), ...SORTING }) });
 
 const SENTENCE_END = /[.!?](?=\s+[A-Z])/g;
 
@@ -113,15 +113,39 @@ export function tidy(entry) {
   return { ...text, area: entry.area, confidence: entry.confidence };
 }
 
-/** The same for an experiment, with its parts' text put into the parts it has */
-export function tidyExperiment(entry, experiment) {
+/**
+ * The values a part can take, of its type, with their titles, or none when
+ * it takes any. Those the evidence doesn't have are left out
+ */
+function tidyOptions(options, part, evidence) {
+  const values = new Map();
+  for (const { value, title } of options ?? []) {
+    const typed = part.type === "number" ? Number(value) : String(value);
+    if (part.type === "number" ? !Number.isFinite(typed) || !String(value).trim() : !["'", '"', "`"].some((quote) => evidence.includes(`${quote}${value}${quote}`))) continue;
+    const text = String(title ?? "").trim().replace(/\.$/, "");
+    if (text && text.length <= 60) values.set(typed, { value: typed, title: text });
+  }
+  // The default is always one to pick
+  if (values.size && part.default !== undefined && !values.has(part.default)) return [{ value: part.default, title: "No change" }, ...values.values()];
+  return [...values.values()];
+}
+
+/**
+ * The same for an experiment, with its parts' text put into the parts it
+ * has, and the versions the `evidence` has for those that pick one
+ */
+export function tidyExperiment(entry, experiment, evidence = "") {
   const result = tidy(entry);
   if (result.error) return result;
   const parts = structuredClone(experiment.parts);
   for (const part of ownParts(experiment)) {
-    const text = tidyText(entry.parts?.find((each) => each.name === part) ?? {});
+    const written = entry.parts?.find((each) => each.name === part) ?? {};
+    const text = tidyText(written);
     if (text.error) return { error: `part ${part}: ${text.error}` };
     Object.assign(parts[part], text);
+    if (!picksVersion(part, parts[part])) continue;
+    parts[part].options = tidyOptions(written.options, parts[part], evidence);
+    if (parts[part].options.length) parts[part].type ??= "string";
   }
   return { ...result, parts };
 }

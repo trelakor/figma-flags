@@ -41,7 +41,7 @@ Every four hours a [GitHub Actions workflow](.github/workflows/sync.yml):
 1. Reads the flags in figma.com's sign-in page. Signed out, Figma puts every flag there (`INITIAL_OPTIONS.labmate_data.statsig`). Their values aren't kept, as whether a flag is on depends on the account.
 2. Records flags that were added, removed or came back in [`changes.json`](changes.json) and [CHANGELOG.md](CHANGELOG.md).
 3. Once a day, in the 20:23 UTC run, for flags with no description, downloads Figma's editor (its JavaScript, its WebAssembly and its English strings) from a file anyone can view, and finds each flag in it. The code around each place a flag is read, with the text of the interface strings it shows, goes to Claude, which writes the title, description and area.
-4. In that run, also reads the experiments in the editor's code. Figma sends them only signed in, with their names hashed, so they're found where the code reads them by name, with the parts each one sets. New ones, and new parts, go to Claude with that code and the places it's used.
+4. In that run, also reads the experiments in the editor's code. Figma sends them only signed in, with their names hashed, so they're found where the code reads them by name, with the parts each one sets and what each is for an account that isn't sent it. New ones, and new parts, go to Claude with that code and the places it's used, which also lists the versions a part picks between.
 5. Writes the pages under [`flags/`](flags) and commits.
 
 About half of the flags appear in Figma's client code. The rest are read on Figma's servers or in its other apps, so they're described from their names only. Every description that isn't certain says why: *likely* when Figma's code points to it without fully showing it, and *guessed from its name* when the code shows nothing, when only Figma's canvas engine reads it, or when it isn't in Figma's web app at all.
@@ -82,9 +82,11 @@ https://raw.githubusercontent.com/trelakor/figma-flags/main/flags.json
       "parts": {                    // the values it sets, as the code reads them
         "enable_link": {
           "type": "boolean",        // boolean, string, number, or null when the code doesn't show it
-          "title": "…",             // for each on/off part but `enabled`,
-          "description": "…"        // which is the experiment itself
-        }
+          "default": false,         // what the code takes when Figma sends no value, if it shows
+          "title": "…",             // for each part but an on/off `enabled`,
+          "description": "…",       // which is the experiment itself
+          "options": [{ "value": "banner", "title": "Banner" }, …]
+        }                           // for text and numbers: the values the code knows, or [] when it takes any
       },
       "source": "ai",
       "added": "2026-12-21"         // and `removed`, as for flags

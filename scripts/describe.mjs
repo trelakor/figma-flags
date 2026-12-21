@@ -110,14 +110,17 @@ function apply(catalog, batch, entries, contexts) {
   for (const entry of entries ?? []) {
     if (!batch.includes(entry?.name)) continue;
     const target = catalog[KIND.key][entry.name];
-    const result = KIND.tidy(entry, target);
+    const result = KIND.tidy(entry, target, contexts[entry.name]?.context);
     if (result.error) {
       log(`Skipped ${entry.name}: ${result.error}`);
       continue;
     }
-    // One written by hand only gets the text of parts that are new
-    if (target.source === "human" && KIND === EXPERIMENTS && !arg("--names")) {
-      for (const [part, value] of Object.entries(result.parts)) if (!target.parts[part].title) target.parts[part] = value;
+    // One that has its text only gets that of parts that are new
+    if (target.title && KIND === EXPERIMENTS && !arg("--names") && !(process.argv.includes("--all") && target.source !== "human")) {
+      for (const [part, value] of Object.entries(result.parts)) {
+        const { title = value.title, description = value.description } = target.parts[part];
+        target.parts[part] = { ...value, ...(title && { title, description }) };
+      }
       kept++;
       continue;
     }
@@ -182,7 +185,7 @@ async function exportBatches(catalog, names, contexts, dir) {
     const shots = images.length ? `\n\nScreenshots, before then after:\n${images.join("\n")}` : "";
     await fs.writeFile(path.join(dir, `${String(index + 1).padStart(3, "0")}.md`), `${userMessage(batch, catalog, contexts)}${shots}\n`);
   }
-  await fs.writeFile(path.join(dir, "contexts.json"), JSON.stringify(Object.fromEntries(names.map((name) => [name, { basis: contexts[name].basis }]))));
+  await fs.writeFile(path.join(dir, "contexts.json"), JSON.stringify(Object.fromEntries(names.map((name) => [name, { basis: contexts[name].basis, context: contexts[name].context }]))));
   log(`${list.length} batches in ${dir}`);
 }
 

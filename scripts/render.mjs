@@ -60,15 +60,22 @@ async function renderAreas(catalog) {
   return { index, active: active.length, removed: removed.length };
 }
 
-const experimentRow = (name, entry, last) => {
+const experimentRow = (name, entry, last, more = "") => {
   const { title, description } = describe(entry);
-  return `| <a id="${name}"></a>\`${name}\` | ${title} | ${description} | ${last} |`;
+  return `| <a id="${name}"></a>\`${name}\` | ${title} | ${description}${more} | ${last} |`;
 };
 
-/** An experiment's row, then one for each part that's on or off by itself, named as Ligma does */
+/** A part's versions, after what's said of it */
+const versions = ({ options }) => (options?.length ? `<br>Versions: ${options.map(({ value, title }) => `\`${cell(value)}\` (${cell(title)})`).join(", ")}` : "");
+
+/** An experiment's row, then one for each part with its own switch, named as Ligma does */
 function experimentRows(name, experiment, last) {
-  const parts = ownParts(experiment).map((part) => experimentRow(`${name}.${part}`, { ...experiment, ...experiment.parts[part], title: experiment.parts[part].title }, last));
-  return [experimentRow(name, experiment, last), ...parts];
+  const row = (key, entry, part) => experimentRow(key, entry, last, versions(part));
+  const parts = ownParts(experiment).filter((part) => part !== "enabled");
+  return [
+    row(name, experiment, experiment.parts.enabled ?? {}),
+    ...parts.map((part) => row(`${name}.${part}`, { ...experiment, ...experiment.parts[part], title: experiment.parts[part].title }, experiment.parts[part])),
+  ];
 }
 
 async function renderExperiments(catalog) {

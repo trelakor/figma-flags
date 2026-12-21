@@ -55,9 +55,28 @@ test("finds experiments, however Figma's code reads them", () => {
     exp_literal: { enabled: "boolean" },
     exp_view: { enabled: "boolean", limit: "number" },
   });
+  assert.deepEqual(found.exp_two.defaults, { variant: "control" });
+  assert.deepEqual(found.exp_view.defaults, { enabled: false, limit: 3 });
   // Used where the function that reads it is
   assert.equal(found.exp_one.uses.length, 1);
   assert.throws(() => findExperiments([file("a.js", "2(e,t,n){}")]));
+});
+
+test("finds the parts of the experiment that's read, and no other", () => {
+  const found = findExperiments([
+    file("a.js", READER),
+    file(
+      "b.js",
+      // Another function reads a part of something else by the same name
+      '3(e,t,n){var x=n(1);function a(){let{getConfig:n}=(0,x.I7)("exp_one");return()=>{if(q){return n().get("enabled",!0)}}}function b(e,n){return n().get("variant","control")}}',
+      // Kept for the module, and read without get
+      '4(e,t,n){let r;var x=n(1);function a(){let{getConfig:e}=(0,x.I7)("exp_kept");u(()=>(r=e,()=>{}),[e])}function b(){r().get("nudge",!1)}}',
+      '5(e,t,n){var x=n(1);function a(){let{getConfig:t}=(0,x.I7)("exp_value");return()=>{let r=t(),s=r.value.variant}}}',
+      '6(e,t,n){var x=n(1);function a(){(0,x.I7)("exp_aa").getConfig()}function b(e){return e.value.nope}}',
+    ),
+  ]);
+  assert.deepEqual(partsOf(found), { exp_one: { enabled: "boolean" }, exp_kept: { nudge: "boolean" }, exp_value: { variant: null }, exp_aa: {} });
+  assert.deepEqual(found.exp_one.defaults, { enabled: true });
 });
 
 test("records experiments added, changed, removed and back", () => {
@@ -79,17 +98,37 @@ test("records experiments added, changed, removed and back", () => {
   const next = found(...all, "exp_new");
   next.exp_1 = { parts: { enabled: "boolean", banner: "boolean", variant: "string" } };
   assert.deepEqual(go(next, "7"), { events: [], edited: true });
-  assert.deepEqual(ownParts(catalog.experiments.exp_1), ["banner"]);
+  assert.deepEqual(ownParts(catalog.experiments.exp_1), ["banner", "variant"]);
   assert.deepEqual(undescribedExperiments(catalog), ["exp_1"]);
+  for (const part of ["banner", "variant"]) catalog.experiments.exp_1.parts[part].title = "Done";
+  // Its versions too
+  assert.deepEqual(undescribedExperiments(catalog), ["exp_1"]);
+  catalog.experiments.exp_1.parts.variant.options = [];
+  assert.deepEqual(undescribedExperiments(catalog), []);
+  next.exp_1.defaults = { variant: "control" };
+  assert.ok(go(next, "8").edited);
+  assert.equal(catalog.experiments.exp_1.parts.variant.default, "control");
 });
 
 test("tidies an experiment with its parts", () => {
-  const experiment = { parts: { enabled: { type: "boolean" }, banner: { type: "boolean" }, variant: { type: "string" } } };
+  const experiment = { parts: { enabled: { type: "boolean" }, banner: { type: "boolean" }, variant: { type: "string", default: "control" }, delay: { type: "number", default: -1 }, kind: { type: null } } };
   const entry = { title: "New banner", description: "Shows a banner.", area: "ui", confidence: "high" };
-  assert.deepEqual(tidyExperiment({ ...entry, parts: [{ name: "banner", title: "Banner", description: "Adds it." }, { name: "nope", title: "x", description: "y" }] }, experiment), {
-    ...entry,
-    description: "Shows a banner",
-    parts: { enabled: { type: "boolean" }, banner: { type: "boolean", title: "Banner", description: "Adds it" }, variant: { type: "string" } },
+  const text = { title: "Banner", description: "Adds it." };
+  const parts = [
+    { name: "banner", ...text, options: [{ value: "x", title: "X" }] },
+    // One the code doesn't have is left out, and the default is put in
+    { name: "variant", ...text, options: [{ value: "big", title: "Big banner." }, { value: "made_up", title: "Made up" }] },
+    { name: "delay", ...text, options: [] },
+    { name: "kind", ...text, options: [{ value: "a", title: "A" }] },
+    { name: "nope", ...text, options: [] },
+  ];
+  const described = { title: "Banner", description: "Adds it" };
+  assert.deepEqual(tidyExperiment({ ...entry, parts }, experiment, 'case"big":case"a":').parts, {
+    enabled: { type: "boolean" },
+    banner: { type: "boolean", ...described },
+    variant: { type: "string", default: "control", ...described, options: [{ value: "control", title: "No change" }, { value: "big", title: "Big banner" }] },
+    delay: { type: "number", default: -1, ...described, options: [] },
+    kind: { type: "string", ...described, options: [{ value: "a", title: "A" }] },
   });
   assert.ok(tidyExperiment({ ...entry, parts: [] }, experiment).error);
 });

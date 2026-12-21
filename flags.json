@@ -8,7 +8,7 @@
     "experiments": {
       "active": 66,
       "removed": 0,
-      "described": 66
+      "described": 54
     }
   },
   "areas": [
@@ -18831,6 +18831,7 @@
       "parts": {
         "aqua_enabled": {
           "type": "boolean",
+          "default": false,
           "title": "Quick actions open on their own",
           "description": "Opens quick actions automatically when you enter a file, as a way into the Figma agent"
         }
@@ -18846,7 +18847,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -18860,7 +18862,8 @@
       "basis": "code",
       "parts": {
         "variant": {
-          "type": "string"
+          "type": "string",
+          "default": "control"
         }
       },
       "source": "ai",
@@ -18874,7 +18877,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -18888,7 +18892,8 @@
       "basis": "code",
       "parts": {
         "variant": {
-          "type": "string"
+          "type": "string",
+          "default": "control"
         }
       },
       "source": "ai",
@@ -18902,7 +18907,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": true
         }
       },
       "source": "ai",
@@ -18916,7 +18922,8 @@
       "basis": "code",
       "parts": {
         "variant": {
-          "type": "number"
+          "type": "number",
+          "default": 0
         }
       },
       "source": "ai",
@@ -18930,7 +18937,8 @@
       "basis": "code",
       "parts": {
         "variant": {
-          "type": "number"
+          "type": "number",
+          "default": 0
         }
       },
       "source": "ai",
@@ -18944,7 +18952,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -18958,7 +18967,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -18972,7 +18982,8 @@
       "basis": "code",
       "parts": {
         "shelf_type": {
-          "type": "string"
+          "type": "string",
+          "default": "control"
         }
       },
       "source": "ai",
@@ -18986,7 +18997,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19000,7 +19012,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19014,7 +19027,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19068,7 +19082,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19082,7 +19097,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19096,7 +19112,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19110,7 +19127,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19135,6 +19153,7 @@
       "parts": {
         "use_refactor": {
           "type": "boolean",
+          "default": false,
           "title": "Rewritten asset search code",
           "description": "Uses the new code to search for components and other assets"
         }
@@ -19151,6 +19170,7 @@
       "parts": {
         "enable_category_links": {
           "type": "boolean",
+          "default": false,
           "title": "Community category links section",
           "description": "Shows links to other categories near the bottom of Community home and category pages"
         }
@@ -19167,6 +19187,7 @@
       "parts": {
         "disable_live_updates": {
           "type": "boolean",
+          "default": false,
           "title": "No live search result updates",
           "description": "Keeps search results from changing as you type on the results page, and shows the search dropdown there instead"
         }
@@ -19182,7 +19203,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19196,7 +19218,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19211,6 +19234,7 @@
       "parts": {
         "apply_drafts_page_limit": {
           "type": "boolean",
+          "default": false,
           "title": "Draft page limit",
           "description": "Applies the page limit to eligible draft files and offers an upgrade to the Professional plan when it's reached"
         }
@@ -19227,6 +19251,7 @@
       "parts": {
         "is_plan_scoped": {
           "type": "boolean",
+          "default": false,
           "title": "File browser organized by plan",
           "description": "Switches the account menu and shared file filters to a layout centered on the current plan"
         }
@@ -19243,6 +19268,7 @@
       "parts": {
         "show_upsell": {
           "type": "boolean",
+          "default": false,
           "title": "Codex suggestion in design files",
           "description": "Shows the suggestion to continue with the current file or selection in Codex"
         }
@@ -19256,7 +19282,11 @@
       "area": "ui",
       "confidence": "medium",
       "basis": "code",
-      "parts": {},
+      "parts": {
+        "variant": {
+          "type": null
+        }
+      },
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -19268,7 +19298,8 @@
       "basis": "code",
       "parts": {
         "variant": {
-          "type": "string"
+          "type": "string",
+          "default": "control"
         }
       },
       "source": "ai",
@@ -19297,6 +19328,7 @@
       "parts": {
         "new_ordering": {
           "type": "boolean",
+          "default": false,
           "title": "Variable and conditional actions listed earlier",
           "description": "Places the variable and conditional actions above several other actions in the prototype action menu"
         }
@@ -19312,7 +19344,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19326,7 +19359,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19340,7 +19374,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19354,7 +19389,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19368,7 +19404,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19380,7 +19417,12 @@
       "area": "canvas",
       "confidence": "medium",
       "basis": "code",
-      "parts": {},
+      "parts": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -19392,7 +19434,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19407,11 +19450,13 @@
       "parts": {
         "enable_link": {
           "type": "boolean",
+          "default": false,
           "title": "Link payment at checkout",
           "description": "Enables Link, the saved payment option from Stripe, in the Professional plan checkout"
         },
         "update_email": {
           "type": "boolean",
+          "default": false,
           "title": "Account email filled in at checkout",
           "description": "Adds your account email to the checkout when it has none, before the payment form loads"
         }
@@ -19427,7 +19472,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19441,7 +19487,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19455,7 +19502,8 @@
       "basis": "code",
       "parts": {
         "variant": {
-          "type": "string"
+          "type": "string",
+          "default": "control"
         }
       },
       "source": "ai",
@@ -19469,7 +19517,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19483,7 +19532,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19497,7 +19547,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19511,7 +19562,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19526,6 +19578,7 @@
       "parts": {
         "in_holdout": {
           "type": "boolean",
+          "default": false,
           "title": "Hide promotional pop-ups",
           "description": "Blocks in-app pop-ups about feature adoption, upgrades and event announcements"
         }
@@ -19541,10 +19594,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
-        },
-        "variant": {
-          "type": "string"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19558,7 +19609,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19572,7 +19624,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19586,7 +19639,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19600,7 +19654,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19614,7 +19669,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "string"
+          "type": "string",
+          "default": "control"
         }
       },
       "source": "ai",
@@ -19628,7 +19684,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19642,7 +19699,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19666,7 +19724,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19680,10 +19739,12 @@
       "basis": "code",
       "parts": {
         "debounce_ms": {
-          "type": "number"
+          "type": "number",
+          "default": -1
         },
         "max_debounce_wait_ms": {
-          "type": "number"
+          "type": "number",
+          "default": -1
         }
       },
       "source": "ai",
@@ -19696,11 +19757,9 @@
       "confidence": "medium",
       "basis": "code",
       "parts": {
-        "enabled": {
-          "type": "boolean"
-        },
         "variant": {
-          "type": "string"
+          "type": "string",
+          "default": "control"
         }
       },
       "source": "ai",
@@ -19714,7 +19773,8 @@
       "basis": "code",
       "parts": {
         "variant": {
-          "type": "string"
+          "type": "string",
+          "default": "control"
         }
       },
       "source": "ai",
@@ -19728,7 +19788,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
@@ -19742,7 +19803,8 @@
       "basis": "code",
       "parts": {
         "enabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "default": false
         }
       },
       "source": "ai",
