@@ -19361,6 +19361,7 @@
       "parts": {
         "variant": {
           "type": "string",
+          "default": "control",
           "title": "MCP sign-in screen",
           "description": "Picks which screen signed-out people get when connecting an MCP client to Figma",
           "options": [
@@ -19618,6 +19619,18 @@
             {
               "value": "control",
               "title": "No change"
+            },
+            {
+              "value": "freeform_prompt_with_smart_routing",
+              "title": "Smart routing"
+            },
+            {
+              "value": "freeform_prompt_with_template_editing",
+              "title": "Templates"
+            },
+            {
+              "value": "freeform_prompt_all",
+              "title": "Smart routing and templates"
             }
           ]
         }
