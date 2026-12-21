@@ -39,7 +39,7 @@ Every four hours a [GitHub Actions workflow](.github/workflows/sync.yml):
 3. For flags with no description, downloads Figma's editor (its JavaScript, its WebAssembly and its English strings) from a file anyone can view, and finds each flag in it. The code around each place a flag is read, with the text of the interface strings it shows, goes to Claude, which writes the title, description and area.
 4. Writes the pages under [`flags/`](flags) and commits.
 
-About half of the flags appear in Figma's client code. The rest are read on Figma's servers or in its other apps, so they're described from their names only and marked as not in Figma's web app.
+About half of the flags appear in Figma's client code. The rest are read on Figma's servers or in its other apps, so they're described from their names only. Every description that isn't certain says why: *likely* when Figma's code points to it without fully showing it, and *guessed from its name* when the code shows nothing, when only Figma's canvas engine reads it, or when it isn't in Figma's web app at all.
 
 ## Using the data
 
@@ -61,7 +61,7 @@ https://raw.githubusercontent.com/trelakor/figma-flags/main/flags.json
       "description": "Adds keyboard shortcuts for the collaboration tools in the Figma Design toolbar. Takes effect after a page refresh.",
       "area": "canvas",             // one of `areas`
       "confidence": "medium",       // high: the code shows it; medium: it points to it; low: only the name
-      "basis": "code",              // code: found in Figma's client; name: not found, so from the name
+      "basis": "code",              // code: in Figma's JavaScript; engine: only in its canvas engine (WebAssembly); name: in neither
       "source": "ai",               // ai, or human for one written by hand
       "added": "2026-12-21",        // first seen
       "removed": "2027-01-04"       // only once Figma stops sending it

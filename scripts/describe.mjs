@@ -62,7 +62,7 @@ function apply(catalog, batch, entries, contexts) {
       continue;
     }
     Object.assign(catalog.flags[entry.name], result, {
-      basis: contexts[entry.name]?.inCode ? "code" : "name",
+      basis: contexts[entry.name]?.basis ?? "name",
       source: "ai",
     });
     kept++;
@@ -119,18 +119,18 @@ async function exportBatches(catalog, names, contexts, dir) {
   for (const [index, batch] of list.entries()) {
     await fs.writeFile(path.join(dir, `${String(index + 1).padStart(3, "0")}.md`), `${userMessage(batch, catalog, contexts)}\n`);
   }
-  await fs.writeFile(path.join(dir, "contexts.json"), JSON.stringify(Object.fromEntries(names.map((name) => [name, { inCode: contexts[name].inCode }]))));
+  await fs.writeFile(path.join(dir, "contexts.json"), JSON.stringify(Object.fromEntries(names.map((name) => [name, { basis: contexts[name].basis }]))));
   log(`${list.length} batches in ${dir}`);
 }
 
 async function importResults(catalog, dir) {
-  const inCode = JSON.parse(await fs.readFile(path.join(dir, "contexts.json"), "utf8"));
+  const bases = JSON.parse(await fs.readFile(path.join(dir, "contexts.json"), "utf8"));
   let done = 0;
   for (const file of (await fs.readdir(dir)).filter((file) => /^\d+\.json$/.test(file)).sort()) {
     const batchText = await fs.readFile(path.join(dir, file.replace(/\.json$/, ".md")), "utf8");
     const batch = [...batchText.matchAll(/^## (\S+)$/gm)].map((match) => match[1]);
     const { flags } = JSON.parse(await fs.readFile(path.join(dir, file), "utf8"));
-    const kept = apply(catalog, batch, flags, inCode);
+    const kept = apply(catalog, batch, flags, bases);
     if (kept < batch.length) log(`${file}: ${kept} of ${batch.length}`);
     done += kept;
   }

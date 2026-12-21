@@ -82,7 +82,7 @@
       "description": "Changes how the editor's engine handles arc sweeps, likely for ellipse arcs drawn on the canvas",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -1468,7 +1468,7 @@
       "description": "Logs analytics about how the editor's engine enforces layout constraints, likely for auto layout",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -1477,7 +1477,7 @@
       "description": "Logs analytics events from a newer version of the editor's layout engine, likely auto layout",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -1486,7 +1486,7 @@
       "description": "Lets the editor's engine report errors when setting a field on a layer fails",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -1648,7 +1648,7 @@
       "description": "Skips repeated work in the editor's engine when tracking which library assets a file uses",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -1684,7 +1684,7 @@
       "description": "Uses an index in the editor's engine to track which visible layers use a library style, to sync updates faster",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2089,7 +2089,7 @@
       "description": "Changes how the editor's engine rescans fonts used by instances after layers are deleted, for performance",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2125,7 +2125,7 @@
       "description": "Changes how the editor's engine tracks where pasted content came from, for performance",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2188,7 +2188,7 @@
       "description": "Limits the intermediate steps the editor's engine uses when shrinking images for thumbnails, for performance",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2566,7 +2566,7 @@
       "description": "Fills in the data the editor needs to show blurred placeholders for images that are still loading",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2575,7 +2575,7 @@
       "description": "Shows a blurred preview in place of images on the canvas while the full image loads",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2611,7 +2611,7 @@
       "description": "Changes how the editor places layers when creating a branch so they aren't moved into a parent that was edited",
       "area": "files",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2620,7 +2620,7 @@
       "description": "Turns off a check the editor runs on the main components behind instances when working with branches",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2800,7 +2800,7 @@
       "description": "Fixes how backgrounds are handled when copying layers as PNG",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2809,7 +2809,7 @@
       "description": "Stops the editor from moving a frame in some cases while the canvas is zoomed in",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2818,7 +2818,7 @@
       "description": "Changes how the editor walks layers when running boolean operations in Figma Draw",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2899,7 +2899,7 @@
       "description": "Keeps constraints in step when copying and pasting layers that are edited together",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2908,7 +2908,7 @@
       "description": "Keeps constraints in step when layers that are edited together are moved to a new parent",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2917,7 +2917,7 @@
       "description": "Changes how font bounding boxes are written when exporting to PDF",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2926,7 +2926,7 @@
       "description": "Shows more helpful error messages when a PDF export fails",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2935,7 +2935,7 @@
       "description": "Uses the standard sRGB color profile in exported PDFs",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -2971,7 +2971,7 @@
       "description": "Makes auto-sized rows wait for their content to be fully laid out before sizing",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3007,7 +3007,7 @@
       "description": "Marks a grid's parent for relayout when its auto-sized rows change, so the layout updates correctly",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3052,7 +3052,7 @@
       "description": "Repairs text layers whose saved layout data is missing glyphs",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3061,7 +3061,7 @@
       "description": "Stops section titles from being included when sections are exported",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3223,7 +3223,7 @@
       "description": "Applies the layers of a file in chunks while it first loads instead of all at once",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3241,7 +3241,7 @@
       "description": "Changes how top-level layers are attached while a file's layers are applied in chunks during the first load",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3250,7 +3250,7 @@
       "description": "Decodes a file's layer data as it streams in, in chunks, instead of all at once",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3277,7 +3277,7 @@
       "description": "Clips the image used as the source of background blurs to the area it affects",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3295,7 +3295,7 @@
       "description": "Uses an index to draw the highlights for find results on the canvas",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3304,7 +3304,7 @@
       "description": "Speeds up searching a file with find",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3322,7 +3322,7 @@
       "description": "Changes how repeated items bound to a CMS collection are handled in Figma Sites",
       "area": "sites",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -3961,7 +3961,7 @@
       "description": "Changes what happens in the editor when a code layer is deleted",
       "area": "make",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4168,7 +4168,7 @@
       "description": "Logs which instances reference which components when copying and pasting",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4177,7 +4177,7 @@
       "description": "Logs when data for pasted component sets could be backfilled",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4195,7 +4195,7 @@
       "description": "Logs details when a pasted variant's component set can't be found by key",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4204,7 +4204,7 @@
       "description": "Logs cases where pasted component sets could be repaired",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4231,7 +4231,7 @@
       "description": "Speeds up rebuilding component sets when pasting variants",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4501,7 +4501,7 @@
       "description": "Loads the editor code for the Figma Sites CMS",
       "area": "sites",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4717,7 +4717,7 @@
       "description": "Waits before replaying the hover state when switching tools",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4726,7 +4726,7 @@
       "description": "Delays processing layers that aren't visible",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4735,7 +4735,7 @@
       "description": "Logs metrics from the editor's internal dependency event bus",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4744,7 +4744,7 @@
       "description": "Logs the editor's internal dependency events as PlantUML diagrams for debugging",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4753,7 +4753,7 @@
       "description": "Changes how derived properties are computed for layers inside instances",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4762,7 +4762,7 @@
       "description": "Uses tables to track derived data for parts of the layer tree",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -4816,7 +4816,7 @@
       "description": "Lets several layers be converted to React code at once",
       "area": "dev",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5122,7 +5122,7 @@
       "description": "Has the editor detect changes that keep flipping back and forth between collaborators while syncing a file",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5131,7 +5131,7 @@
       "description": "Draws noise effects the same way every time, so a layer with noise looks identical across renders and devices",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5140,7 +5140,7 @@
       "description": "Changes how the editor counts layers' Dev Mode statuses, such as ready for development, on each page, combining the counts to do less work",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5185,7 +5185,7 @@
       "description": "Stops the editor from enforcing some structural rules on files, as a kill switch",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5320,7 +5320,7 @@
       "description": "Logs metrics about how the editor keeps its copy of library assets in sync",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5338,7 +5338,7 @@
       "description": "Has the editor repair broken keys that link instance overrides to their components automatically",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5527,7 +5527,7 @@
       "description": "Stops the editor from reading color variables as paint variables, as a kill switch",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5536,7 +5536,7 @@
       "description": "Has the editor wait before redoing layout when a component property changes an instance's size",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5545,7 +5545,7 @@
       "description": "Has the editor load components from subscribed libraries later, instead of when the file opens",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5554,7 +5554,7 @@
       "description": "Works out which library components could be loaded later, without changing when they load, to measure the effect",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5752,7 +5752,7 @@
       "description": "Stops the editor from recording overrides on instances when it redoes their layout",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5806,7 +5806,7 @@
       "description": "Has the editor build library content locally in files you can only view",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5824,7 +5824,7 @@
       "description": "Logs when the editor writes to layers inside components from subscribed libraries",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5833,7 +5833,7 @@
       "description": "Lowers how long the editor spends applying library updates at a time",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5869,7 +5869,7 @@
       "description": "Logs how instance overrides are carried over when instances are swapped or updated",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -5986,7 +5986,7 @@
       "description": "Changes how the editor handles blend modes on paints stored in paint variables",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6022,7 +6022,7 @@
       "description": "Applies a fix for keeping modes in step between a variable collection and the collections that extend it",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6031,7 +6031,7 @@
       "description": "Applies a fix for how instance overrides are carried over when instances change",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6058,7 +6058,7 @@
       "description": "Logs a sample of how the editor handles instance overrides",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6085,7 +6085,7 @@
       "description": "Reuses nested instances that were swapped inside a component slot instead of rebuilding them",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6094,7 +6094,7 @@
       "description": "Changes how undo and redo write back edits made to the content of component slots",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6103,7 +6103,7 @@
       "description": "Applies a fix for how the layout of content in component slots is kept in step with the component",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6121,7 +6121,7 @@
       "description": "Lets paint component properties bind to a layer's whole fills or strokes",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6292,7 +6292,7 @@
       "description": "Uses stricter rules when the editor counts the styles and variables a file uses for design system analytics",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6382,7 +6382,7 @@
       "description": "Logs when the editor reads a layer's packed list of children",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6508,7 +6508,7 @@
       "description": "Applies a fix for how property values are carried up when an instance nested inside another is swapped",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6517,7 +6517,7 @@
       "description": "Applies a fix for pasting to replace the content of a nested component slot",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6526,7 +6526,7 @@
       "description": "Applies a fix for content shared between component slots",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6553,7 +6553,7 @@
       "description": "Keeps position and placement overrides when you swap an instance for another component",
       "area": "ds",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6688,7 +6688,7 @@
       "description": "Has the editor scan a file for references to other files earlier while loading it",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6778,7 +6778,7 @@
       "description": "Reports errors in the editor's edit scopes to Figma's error tracking",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6904,7 +6904,7 @@
       "description": "Changes whether characters that can be emoji are drawn with the text's font or as emoji",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6913,7 +6913,7 @@
       "description": "Logs when a layer ends up with an invalid position or transform",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6931,7 +6931,7 @@
       "description": "Changes how copying and pasting part of a bulleted or numbered list item works in text",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6976,7 +6976,7 @@
       "description": "Logs metrics about laying out text in the editor",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -6985,7 +6985,7 @@
       "description": "Caches tiles used to draw background effects such as background blur, to draw them faster",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -7039,7 +7039,7 @@
       "description": "Measures a font's cap height from the letter H when trimming the space above and below text",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -7057,7 +7057,7 @@
       "description": "Draws a heat map over the canvas showing how much rendering work each pixel takes, for debugging",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -7102,7 +7102,7 @@
       "description": "Uses the Euler method to turn strokes into shapes on the CPU when drawing them",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -7111,7 +7111,7 @@
       "description": "Uses the Euler method to turn strokes into shapes on the GPU when drawing them",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -7903,7 +7903,7 @@
       "description": "Skips some layers when FigJam looks for what a sticker or stamp is attached to",
       "area": "figjam",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -7939,7 +7939,7 @@
       "description": "Logs when a FigJam transform places objects too close together",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -7975,7 +7975,7 @@
       "description": "Finds an empty spot on the FigJam board to place diagrams made from Mermaid code",
       "area": "figjam",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8011,7 +8011,7 @@
       "description": "Turns off FigJam's hit testing, to measure its cost on performance",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8029,7 +8029,7 @@
       "description": "Turns off parts of FigJam's canvas rendering, to measure their cost on performance",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8038,7 +8038,7 @@
       "description": "Turns off tile rendering on the FigJam canvas, to measure its cost on performance",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8047,7 +8047,7 @@
       "description": "Turns off viewport updates on the FigJam canvas, to measure their cost on performance",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8110,7 +8110,7 @@
       "description": "Logs debug details about how stickers and stamps attach to objects in FigJam",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8155,7 +8155,7 @@
       "description": "Uses text layers for the titles of diagrams in FigJam",
       "area": "figjam",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8497,7 +8497,7 @@
       "description": "Speeds up how the editor decodes file data when it opens",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8533,7 +8533,7 @@
       "description": "Fixes a memory error in the editor's rendering cache for clipped content",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -8974,7 +8974,7 @@
       "description": "Lets you resize embeds inside specs",
       "area": "other",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9019,7 +9019,7 @@
       "description": "Lets several embeds in a spec be active at the same time",
       "area": "other",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9118,7 +9118,7 @@
       "description": "Prepares designs sent to Figma Make in the background instead of blocking the editor",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9145,7 +9145,7 @@
       "description": "Limits which canvas tiles are redrawn to those in the changed part of the viewport",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9190,7 +9190,7 @@
       "description": "Renders custom effects on the canvas with larger tiles",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9199,7 +9199,7 @@
       "description": "Waits before the text cursor starts blinking while you edit text on the canvas",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9208,7 +9208,7 @@
       "description": "Shows error messages when the editor's engine aborts",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9217,7 +9217,7 @@
       "description": "Skips replaying drag steps in the editor that wouldn't change anything",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9226,7 +9226,7 @@
       "description": "Flushes the graphics pipeline after clearing a render target in the editor",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9235,7 +9235,7 @@
       "description": "Streams layer data for exports in pieces instead of all at once",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9253,7 +9253,7 @@
       "description": "Speeds up drawing shadows that are knocked out behind their layer",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9271,7 +9271,7 @@
       "description": "Logs metrics about how canvas tiles are rendered",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9289,7 +9289,7 @@
       "description": "Stops the editor's engine when it detects freed memory being used, to catch bugs",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9334,7 +9334,7 @@
       "description": "Makes the editor's rendering engine reuse memory chunks for GPU command encoding instead of allocating new ones each frame",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9352,7 +9352,7 @@
       "description": "Splits groups of layers into chunks when rendering the canvas",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9361,7 +9361,7 @@
       "description": "Uses the editor's spatial index of layers for more lookups",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9379,7 +9379,7 @@
       "description": "Moves more of the editor's layer lookups onto its spatial index",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9388,7 +9388,7 @@
       "description": "Lets the background export renderer handle layers with custom effects",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9433,7 +9433,7 @@
       "description": "Renders the canvas in groups of tiles",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9469,7 +9469,7 @@
       "description": "Renders file thumbnails in a background render worker",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9685,7 +9685,7 @@
       "description": "Adjusts the resolution custom effects render at to keep the canvas responsive",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9802,7 +9802,7 @@
       "description": "Skips rendering custom effects on layers outside the visible part of the canvas",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -9892,7 +9892,7 @@
       "description": "Warns when custom effects can't run because WebGPU isn't available",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -10090,7 +10090,7 @@
       "description": "Makes the glass effect's blur rotate and scale with the layer it's applied to",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -10144,7 +10144,7 @@
       "description": "Includes the grid's own settings in the cache key used when reflowing grid layouts, so changes to the grid aren't missed",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -10243,7 +10243,7 @@
       "description": "Stops checking layers under the pointer as soon as a hover target is found, to make hovering on the canvas faster",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -10261,7 +10261,7 @@
       "description": "Changes how links in text on the canvas react when the pointer hovers over them",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -10369,7 +10369,7 @@
       "description": "Speeds up how the editor works out which images need redrawing when they change",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -10387,7 +10387,7 @@
       "description": "Uses a reworked way of loading images in the editor",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -10423,7 +10423,7 @@
       "description": "Routes image uploads through the editor's image tracker",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -10549,7 +10549,7 @@
       "description": "Indexes variable overrides by key while a file first loads, to speed up looking them up",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -11683,7 +11683,7 @@
       "description": "Draws strokes rendered on the GPU in red, as a debugging aid",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -12853,7 +12853,7 @@
       "description": "Builds the first page's content in the editor engine before the page is activated",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -12862,7 +12862,7 @@
       "description": "Makes the editor engine's materializer mark dependent nodes for update without getting stuck on cycles",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -13438,7 +13438,7 @@
       "description": "Shows motion editing handles on the canvas for the parents of the selected layer in Figma Motion",
       "area": "proto",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -13591,7 +13591,7 @@
       "description": "Makes the editor engine redraw text layers when their animated properties change in Figma Motion",
       "area": "proto",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -13618,7 +13618,7 @@
       "description": "Lets Figma Motion import LOT content into the editor",
       "area": "proto",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -14176,7 +14176,7 @@
       "description": "Adds a gallery mode for browsing frames in the mobile app",
       "area": "apps",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -14302,7 +14302,7 @@
       "description": "Uses rewritten code in the editor engine for receiving changes from other collaborators",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -14347,7 +14347,7 @@
       "description": "Batches checks of parent layers when the editor engine watches for layer size and position changes",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -14482,7 +14482,7 @@
       "description": "Measures how long the editor engine's observers take while files load",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -14491,7 +14491,7 @@
       "description": "Adds performance timers around the editor engine's observer manager",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15148,7 +15148,7 @@
       "description": "Throttles how often the editor logs prototype updates",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15355,7 +15355,7 @@
       "description": "Makes media effects read a layer's paints only once while rendering",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15481,7 +15481,7 @@
       "description": "Re-renders layers based on what they depend on in the editor's renderer",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15535,7 +15535,7 @@
       "description": "Reports when the editor finds missing thumbnails",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15544,7 +15544,7 @@
       "description": "Reports errors the editor hits while drawing paints",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15553,7 +15553,7 @@
       "description": "Reports when the editor deletes something that was never registered",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15715,7 +15715,7 @@
       "description": "Moves design system code for assigned slot overrides off an older internal scene API",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15751,7 +15751,7 @@
       "description": "Changes when the editor redraws background blurs after layers beneath them change",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15895,7 +15895,7 @@
       "description": "Reads a layer's own size and its computed size separately in the editor engine",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -15904,7 +15904,7 @@
       "description": "Writes a layer's own size and its computed size separately in the editor engine",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16012,7 +16012,7 @@
       "description": "Draws the control points of diagrams on the canvas for debugging",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16165,7 +16165,7 @@
       "description": "Skips scanning text after a delete when the font rescan was skipped",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16192,7 +16192,7 @@
       "description": "Skips layout and property work on components from subscribed libraries",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16318,7 +16318,7 @@
       "description": "Plays animations authored on slides when presenting in Figma Slides",
       "area": "slides",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16372,7 +16372,7 @@
       "description": "Changes how the editor engine updates its collections of observers in Figma Slides",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16525,7 +16525,7 @@
       "description": "Changes how layers snap while you move and resize them on the canvas",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16543,7 +16543,7 @@
       "description": "Speeds up how the editor handles variables set at the page level",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16561,7 +16561,7 @@
       "description": "Speeds up how layers that use variables are updated in the editor engine",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16705,7 +16705,7 @@
       "description": "Checks versions first when migrating design system data in the editor engine",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16723,7 +16723,7 @@
       "description": "Logs call stacks when the editor engine bumps data versions",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16741,7 +16741,7 @@
       "description": "Fixes when pending changes are flushed while assigning component properties",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16768,7 +16768,7 @@
       "description": "Ignores stretch constraints on an axis where the parent frame hugs its contents",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16822,7 +16822,7 @@
       "description": "Regenerates only top-level primary instances when refreshing component instances",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16840,7 +16840,7 @@
       "description": "Registers canvas gestures as editor actions",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16849,7 +16849,7 @@
       "description": "Stops the editor engine from writing certain variable values to the file",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16858,7 +16858,7 @@
       "description": "Stops the editor engine from writing certain variable and component property references to the file",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16867,7 +16867,7 @@
       "description": "Queues component instances for another update when their pending changes come from mixed sources",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16885,7 +16885,7 @@
       "description": "Works out whether a layer is visible before applying what it inherits",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -16903,7 +16903,7 @@
       "description": "Removes sublayers that undo history didn't track when undoing",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -17317,7 +17317,7 @@
       "description": "Changes how the editor engine looks up variables bound to text overrides when text is copied",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -17533,7 +17533,7 @@
       "description": "Changes the editor engine so undo applies pending instance updates after layers are removed",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -17542,7 +17542,7 @@
       "description": "Changes how the editor engine reports layer hierarchies that undo brings back",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -17641,7 +17641,7 @@
       "description": "Likely decodes HEIC images in a background worker so the editor stays responsive",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -17992,7 +17992,7 @@
       "description": "Changes how the editor engine renders parts of layers with 3D transforms as they're needed",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -18100,7 +18100,7 @@
       "description": "Changes how the editor engine removes geometry when selected regions of a vector are deleted",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -18145,7 +18145,7 @@
       "description": "Changes how the editor engine handles scale transforms in SVGs",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -18190,7 +18190,7 @@
       "description": "Changes how the editor engine moves points in vector edit mode, retiring the older single-point move path",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -18208,7 +18208,7 @@
       "description": "Changes how the editor engine inserts points on a path with the pen tool",
       "area": "canvas",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -18235,7 +18235,7 @@
       "description": "Changes something in how the editor engine renders, under an internal name",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -18667,7 +18667,7 @@
       "description": "Changes the editor engine's WebGPU renderer to clear only parts of the screen",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },
@@ -18676,7 +18676,7 @@
       "description": "Changes the engine to prepare WebGPU drawing pipelines ahead of time in the viewer",
       "area": "internal",
       "confidence": "low",
-      "basis": "code",
+      "basis": "engine",
       "source": "ai",
       "added": "2026-12-21"
     },

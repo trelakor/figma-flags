@@ -7,16 +7,20 @@ import { AREAS, ROOT, load } from "./lib/catalog.mjs";
 
 const DIR = path.join(ROOT, "flags");
 const cell = (text) => String(text ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
-const CONFIDENCE = { high: "", medium: " *(likely)*", low: " *(guessed from its name)*" };
 
-// A flag that isn't in Figma's web app is read only by its servers or other
-// apps, so its name was all there was to go on
-const NOT_IN_APP = " *(not in Figma's web app, so guessed from its name)*";
+/** Why a description isn't certain, from what it was written from. Ligma's settings say the same */
+function uncertainty(flag) {
+  if (flag.basis === "name") return "Guessed from its name: it's read outside Figma's web app, by its servers or other apps";
+  if (flag.confidence === "low" && flag.basis === "engine") return "Guessed from its name: only Figma's canvas engine reads it, which shows nothing more";
+  if (flag.confidence === "low") return "Guessed from its name: Figma's code reads it without showing what it does";
+  if (flag.confidence === "medium") return "Likely: Figma's code points to this without fully showing it";
+  return null;
+}
 
 function describe(flag) {
   if (!flag.title) return { title: "*Not described yet*", description: "" };
-  const note = flag.basis === "name" ? NOT_IN_APP : (CONFIDENCE[flag.confidence] ?? "");
-  return { title: cell(flag.title), description: cell(flag.description) + note };
+  const why = uncertainty(flag);
+  return { title: cell(flag.title), description: cell(flag.description) + (why ? ` *(${why.replace(/^./, (char) => char.toLowerCase())})*` : "") };
 }
 
 function table(names, catalog, { removed = false } = {}) {

@@ -26,7 +26,14 @@ function withStrings(snippet, strings) {
 }
 
 /**
- * `{ [name]: { context, inCode, displayName } }` for each of `names`, from
+ * Where a flag was found: "code" in Figma's JavaScript, "engine" only in
+ * the editor's C++ engine (its WebAssembly), which says nothing more about
+ * it, or "name" nowhere in the web app
+ */
+export const basisOf = (inJs, inEngine) => (inJs ? "code" : inEngine ? "engine" : "name");
+
+/**
+ * `{ [name]: { context, inCode, basis, displayName } }` for each of `names`, from
  * what `downloadEditor` fetched
  */
 export async function buildContexts(names, editor, { log = () => {} } = {}) {
@@ -91,7 +98,7 @@ export async function buildContexts(names, editor, { log = () => {} } = {}) {
     if (wasm) parts.push("Read by the editor's C++ engine (its WebAssembly), which has no other context for it");
     let context = parts.join("\n\n");
     if (context.length > MAX_CONTEXT) context = `${context.slice(0, MAX_CONTEXT)}…`;
-    contexts[name] = { context, inCode: js.length > 0 || wasm, displayName: displayNames[name] ?? null };
+    contexts[name] = { context, inCode: js.length > 0 || wasm, basis: basisOf(js.length > 0, wasm), displayName: displayNames[name] ?? null };
   }
   return contexts;
 }
