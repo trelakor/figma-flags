@@ -144,15 +144,21 @@ async function renderReadme(catalog, { index, active, removed }) {
   const readme = await fs.readFile(file, "utf8");
   const described = Object.values(catalog.flags).filter((flag) => !flag.removed && flag.title).length;
   const experiments = activeExperiments(catalog);
-  const rows = index.map(({ area, count, file: page }) => `| [${area.name}](flags/${page}) | ${count} |`);
+  const describedExperiments = experiments.filter((name) => catalog.experiments[name].title).length;
+  const number = (count) => count.toLocaleString("en-US");
+  // Two areas to a row, which fits a phone, read down each column, with the removed flags last
+  const cells = [
+    ...index.map(({ area, count, file: page }) => `[${area.name}](flags/${page}) | ${number(count)}`),
+    `[Removed](flags/removed.md) | ${number(removed)}`,
+  ];
+  const height = Math.ceil(cells.length / 2);
+  const rows = Array.from({ length: height }, (_, row) => `| ${[0, 1].map((column) => cells[column * height + row] ?? " | ").join(" | ")} |`);
   const block = [
     "<!-- counts -->",
-    `${active} flags Figma sends now, ${described} of them described, and ${removed} it has stopped sending ([removed](flags/removed.md)). Last change ${catalog.updated ?? "not yet"}.`,
+    `**${number(active)} flags**, ${described === active ? "all" : number(described)} described, and **[${number(experiments.length)} experiments](flags/experiments.md)**, ${describedExperiments === experiments.length ? "all" : number(describedExperiments)} described. Last change ${catalog.updated ?? "not yet"}.`,
     "",
-    `[${experiments.length} experiments](flags/experiments.md), Figma's A/B tests, ${experiments.filter((name) => catalog.experiments[name].title).length} of them described.`,
-    "",
-    "| Area | Flags |",
-    "| --- | --- |",
+    "| Area | Flags | Area | Flags |",
+    "| :-- | --: | :-- | --: |",
     ...rows,
     "<!-- /counts -->",
   ].join("\n");

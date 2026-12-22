@@ -11,6 +11,7 @@
     "experiments": "node scripts/experiments.mjs",
     "describe": "node scripts/describe.mjs",
     "render": "node scripts/render.mjs",
+    "graphics": "node scripts/graphics.mjs",
     "test": "node --test"
   },
   "dependencies": {
