@@ -1,6 +1,6 @@
 // flags.json: every flag Figma has sent since tracking began, and every
-// experiment its code has read, with what they do. See the README for its
-// fields
+// experiment its code has read, with what they do. See docs/DATA.md
+// for its fields
 
 import fs from "node:fs/promises";
 import path from "node:path";

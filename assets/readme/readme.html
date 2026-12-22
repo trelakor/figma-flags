@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- The README's graphics, in the language of Ligma's. Each renders alone, as #<name>-<light|dark>, with `npm run graphics` -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figma flags README graphics</title>
+<style>
+  @font-face { font-family: "Funnel Display"; src: url(../fonts/funnel-display.woff2) format("woff2"); font-weight: 300 800; }
+  @font-face { font-family: "Inter"; src: url(../fonts/inter.woff2) format("woff2"); font-weight: 400 700; }
+
+  /* Figma's light and dark UI, as Ligma's graphics use it */
+  :root.light {
+    --canvas: #f5f5f5; --layer: #ffffff; --dot: #d6d6d6; --label: #007be5;
+    --card: #ffffff; --line: #e6e6e6; --ink: #1e1e1e; --ink-2: #5c5c5c;
+    --field: #0d99ff; --button: #1e1e1e; --button-ink: #ffffff;
+  }
+  :root.dark {
+    --canvas: #1e1e1e; --layer: #1e1e1e; --dot: #383838; --label: #7cc4f8;
+    --card: #1e1e1e; --line: #383838; --ink: #ffffff; --ink-2: #b3b3b3;
+    --field: #0c8ce9; --button: #ffffff; --button-ink: #1e1e1e;
+  }
+  :root { --select: #0c8ce9; --you: #9747ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; }
+  body { color: var(--ink); font: 400 16px/1.4 "Inter", sans-serif; font-feature-settings: "cv11", "calt"; -webkit-font-smoothing: antialiased; }
+  [data-asset] { display: none; height: 100%; }
+  [data-asset].on { display: flex; }
+  svg { flex: none; }
+
+  /* The cover: the name as a selected layer on a Figma canvas, its switch just turned on by you */
+  .cover {
+    flex-direction: column; align-items: center; justify-content: center; padding-top: 34px;
+    background: radial-gradient(circle, var(--dot) 1.3px, transparent 1.8px) 4px 4px / 24px 24px, var(--canvas);
+  }
+  .layer { position: relative; display: flex; align-items: center; gap: 44px; padding: 58px 56px 62px; background: var(--layer); border: 2.5px solid var(--select); }
+  .layer .label { position: absolute; left: -2px; bottom: calc(100% + 12px); font-size: 20px; font-weight: 500; color: var(--label); }
+  .layer i { position: absolute; width: 16px; height: 16px; background: #fff; border: 2.5px solid var(--select); border-radius: 2px; }
+  .layer i:nth-of-type(1) { left: -9px; top: -9px; } .layer i:nth-of-type(2) { right: -9px; top: -9px; }
+  .layer i:nth-of-type(3) { left: -9px; bottom: -9px; } .layer i:nth-of-type(4) { right: -9px; bottom: -9px; }
+  .layer b { font: 700 148px/1 "Funnel Display", sans-serif; letter-spacing: -0.035em; white-space: nowrap; }
+  .switch { position: relative; flex: none; width: 210px; height: 122px; border-radius: 61px; background: var(--field); }
+  .switch::before { content: ""; position: absolute; right: 12px; top: 12px; width: 98px; height: 98px; border-radius: 50%; background: #fff; }
+  .you { position: absolute; left: 146px; top: 72px; display: flex; align-items: flex-start; }
+  .you svg { width: 46px; height: 46px; color: var(--you); filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); }
+  .you span { margin: 36px 0 0 -5px; padding: 5px 12px; border-radius: 6px; background: var(--you); color: #fff; font-size: 22px; font-weight: 600; }
+  .cover h1 { margin: 52px 0 0; font: 600 60px/1 "Funnel Display", sans-serif; letter-spacing: -0.025em; }
+  .cover p { display: flex; align-items: center; gap: 6px; margin: 24px 0 0; font-size: 26px; font-weight: 500; color: var(--ink-2); }
+  .cover p img { width: 38px; height: 38px; }
+
+  /* Buttons, as Ligma's download pills */
+  .pill {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px;
+    background: var(--button); color: var(--button-ink); font-size: 16px; font-weight: 600; letter-spacing: -0.005em;
+  }
+  .pill svg { width: 20px; height: 20px; }
+
+  /* What Figma sends and what this makes of it. Real entries from flags.json */
+  .card { flex: 1; border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); padding: 30px 36px 12px; }
+  .row { display: grid; grid-template-columns: 274px 1fr 92px; column-gap: 24px; align-items: center; min-height: 94px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .head { min-height: 0; padding: 0 0 16px; border-bottom: 2px solid var(--ink); font: 650 26px/1.1 "Funnel Display", sans-serif; letter-spacing: -0.02em; }
+  .row code { font: 400 14px/1.4 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; color: var(--ink-2); }
+  .row strong { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.005em; }
+  .row p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+  .sure { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; }
+  .sure svg { width: 20px; height: 20px; }
+  .sure .on { color: var(--field); }
+  .sure .off { color: var(--ink-2); }
+</style>
+<script>
+  const [, name, theme] = location.hash.match(/^#(.+)-(light|dark)$/) ?? [, "cover", "light"];
+  document.documentElement.className = theme;
+  addEventListener("DOMContentLoaded", () => document.querySelector(`[data-asset="${name}"]`).classList.add("on"));
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="list" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3.5h.01M2 8h.01M2 12.500h.01" stroke-width="2.200"/><path d="M5.750 3.500h8.500M5.750 8h8.500M5.750 12.500h8.500"/></symbol>
+    <symbol id="braces" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5H5A1.5 1.5 0 0 0 3.500 4v2.250L2 8l1.500 1.750V12A1.500 1.500 0 0 0 5 13.500h1M10 2.500h1A1.500 1.500 0 0 1 12.500 4v2.250L14 8l-1.500 1.750V12a1.500 1.500 0 0 1-1.500 1.500h-1"/></symbol>
+    <symbol id="certain" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="m6 10.400 2.700 2.600L14 7.300" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="likely" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m6 10.400 2.700 2.600L14 7.300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="guessed" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.650" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div data-asset="cover" class="cover">
+  <div class="layer">
+    <span class="label">Figma flags</span>
+    <b>Figma flags</b>
+    <div class="switch">
+      <div class="you"><svg viewBox="0 0 16 16"><path d="M3.4 2.2c-.7-.3-1.4.4-1.1 1.1l4.3 10.3c.3.7 1.3.7 1.6-.1l1.3-3.7c.1-.3.3-.5.6-.6l3.7-1.3c.8-.3.8-1.3.1-1.6z" fill="currentColor" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span>You</span></div>
+    </div>
+    <i></i><i></i><i></i><i></i>
+  </div>
+  <h1>Every switch, explained.</h1>
+  <p><img src="../ligma.png" alt="">Built into Ligma</p>
+</div>
+
+<div data-asset="browse"><div class="pill"><svg><use href="#list"/></svg>Browse the flags</div></div>
+<div data-asset="json"><div class="pill"><svg><use href="#braces"/></svg>Get flags.json</div></div>
+
+<div data-asset="explained">
+  <div class="card">
+    <div class="row head"><span>Figma sends</span><span>You read</span><span></span></div>
+    <div class="row"><code>h2d_paste</code><div><strong>Paste HTML as designs</strong><p>Lets HTML copied from the browser or the Figma Chrome extension be pasted onto the canvas as editable frames</p></div><span class="sure"><svg class="on"><use href="#certain"/></svg>Certain</span></div>
+    <div class="row"><code>metronome_typographic_keyframe</code><div><strong>Keyframe typography in Motion</strong><p>Lets you keyframe font size, line height, letter spacing and variable font axes in Figma Motion</p></div><span class="sure"><svg class="on"><use href="#certain"/></svg>Certain</span></div>
+    <div class="row"><code>ui3p_collab_tool_shortcuts_in_fd</code><div><strong>Collab tool shortcuts in Figma Design</strong><p>Adds keyboard shortcuts for the collaboration tools in the Figma Design toolbar</p></div><span class="sure"><svg class="off"><use href="#likely"/></svg>Likely</span></div>
+    <div class="row"><code>bake_m2d</code><div><strong>Figma Make to design</strong><p>Lets people turn Figma Make output into Figma Design layers</p></div><span class="sure"><svg class="off"><use href="#guessed"/></svg>Guessed</span></div>
+  </div>
+</div>
+</body>
+</html>
