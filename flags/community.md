@@ -1,6 +1,6 @@
 # Community & plugins
 
-63 flags.
+62 flags.
 
 | Flag | Title | What it does |
 | --- | --- | --- |
@@ -35,7 +35,6 @@
 | <a id="ext_plugin_genie"></a>`ext_plugin_genie` | AI for plugins | Gives plugins a figma.ai API to send prompts and images to Figma's AI, after you allow each request, using your AI credits |
 | <a id="ext_plugin_secure_ui_sandbox"></a>`ext_plugin_secure_ui_sandbox` | Secure sandbox for plugin windows | Runs plugin windows that ask for the camera, microphone or MIDI in a separate secure sandbox |
 | <a id="ext_plugin_testing_video_required"></a>`ext_plugin_testing_video_required` | Testing video for public plugins | Requires a link to a testing video when you publish a new plugin to the Figma Community |
-| <a id="ext_plugin_vm_fresh_instance"></a>`ext_plugin_vm_fresh_instance` | Fresh sandbox for each plugin run | Starts each plugin run in a fresh instance of the plugin sandbox *(guessed from its name: it's read outside Figma's web app, by its servers or other apps)* |
 | <a id="ext_publish_private_plugins_sycamore"></a>`ext_publish_private_plugins_sycamore` | Private plugins in restricted environments | Lets organizations publish private plugins in environments where it's otherwise turned off *(likely: Figma's code points to this without fully showing it)* |
 | <a id="ext_retained_canvas_tools"></a>`ext_retained_canvas_tools` | Retained canvas tools for plugins | Keeps tools from plugins available on the canvas after the plugin closes *(guessed from its name: it's read outside Figma's web app, by its servers or other apps)* |
 | <a id="gen_plugins_plugin_allowlist"></a>`gen_plugins_plugin_allowlist` | Generative plugin allowlist | Limits generative plugins to an approved list *(guessed from its name: it's read outside Figma's web app, by its servers or other apps)* |

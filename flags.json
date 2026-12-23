@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "release": "ce9f2f947453e96a43d9c4e7e57903e6dfafa690",
   "counts": {
-    "active": 2082,
-    "removed": 0,
-    "described": 2082,
+    "active": 2081,
+    "removed": 1,
+    "described": 2081,
     "experiments": {
       "active": 66,
       "removed": 0,
@@ -7397,7 +7397,8 @@
       "confidence": "low",
       "basis": "name",
       "source": "ai",
-      "added": "2026-12-21"
+      "added": "2026-12-21",
+      "removed": "2026-12-23"
     },
     "ext_publish_private_plugins_sycamore": {
       "title": "Private plugins in restricted environments",

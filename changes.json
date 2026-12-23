@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-23",
+    "name": "ext_plugin_vm_fresh_instance",
+    "change": "removed"
+  },
+  {
     "date": "2026-12-21",
     "change": "start",
     "kind": "experiment",

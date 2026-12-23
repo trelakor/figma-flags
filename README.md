@@ -21,19 +21,19 @@ Figma turns its features on and off per account with feature flags, many of them
 ## Browse
 
 <!-- counts -->
-**2,082 flags**, all described, and **[66 experiments](flags/experiments.md)**, all described. Last change 2026-12-21.
+**2,081 flags**, all described, and **[66 experiments](flags/experiments.md)**, all described. Last change 2026-12-23.
 
 | Area | Flags | Area | Flags |
 | :-- | --: | :-- | --: |
 | [Canvas & editing](flags/canvas.md) | 160 | [Buzz](flags/buzz.md) | 8 |
 | [Design systems](flags/ds.md) | 107 | [Files & sharing](flags/files.md) | 73 |
-| [Prototyping & motion](flags/proto.md) | 86 | [Community & plugins](flags/community.md) | 63 |
+| [Prototyping & motion](flags/proto.md) | 86 | [Community & plugins](flags/community.md) | 62 |
 | [Dev Mode](flags/dev.md) | 25 | [Interface & onboarding](flags/ui.md) | 69 |
 | [AI](flags/ai.md) | 267 | [Plans & admin](flags/billing.md) | 145 |
 | [Figma Make](flags/make.md) | 265 | [Desktop & mobile](flags/apps.md) | 51 |
 | [FigJam](flags/figjam.md) | 48 | [Performance & internals](flags/internal.md) | 615 |
 | [Slides](flags/slides.md) | 36 | [Other](flags/other.md) | 37 |
-| [Sites](flags/sites.md) | 27 | [Removed](flags/removed.md) | 0 |
+| [Sites](flags/sites.md) | 27 | [Removed](flags/removed.md) | 1 |
 <!-- /counts -->
 
 Figma's experiments (A/B tests) are apart from its flags, and can turn a feature on whatever its flag says. They have [their own list](flags/experiments.md), named for what each one tries.
